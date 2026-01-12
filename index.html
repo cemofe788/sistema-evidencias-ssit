@@ -1,0 +1,1982 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sistema de Evidencias - Subsecretaría de Infraestructura</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Colores oficiales suavizados*/
+:root{
+--azul-oscuro:#033875;
+--azul-medio:#1671B1;
+--azul-claro:#8FC5E7;
+--verde:#0E8C4D;
+--lila:#b39ddb;
+--gris-azulado:#cfd8dc;
+--gris-fondo:#f4f8fb;
+--gris-suave:#e6e9ed;
+--blanco:#ffffff;
+--texto:#1D1D1B;
+--rojo:#e74c3c;
+--naranja:#f39c12;
+--sombra: 0 4px 15px rgba(0, 0, 0, 0.1);
+--sombra-suave: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+*{
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+body{
+font-family:'Poppins', sans-serif;
+background: linear-gradient(135deg, var(--gris-fondo) 0%,#e8f2fa 100%);
+min-height: 100vh;
+color: var(--texto);
+line-height: 1.6;
+}
+/* Encabezado institucional*/
+header{
+background: linear-gradient(90deg, var(--azul-oscuro), var(--azul-medio));
+color: white;
+padding: 20px 0;
+box-shadow: var(--sombra);
+}
+.header-content{
+max-width: 1400px;
+margin: 0 auto;
+padding: 0 20px;
+display: flex;
+align-items: center;
+}
+.logo-section{
+display: flex;
+align-items: center;
+margin-right: 40px;
+}
+.escudo{
+width: 60px;
+height: 60px;
+background: white;
+border-radius: 12px;
+display: flex;
+align-items: center;
+justify-content: center;
+margin-right: 15px;
+font-weight: bold;
+font-size: 14px;
+color: var(--azul-oscuro);
+box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.title-section h1{
+font-size: 26px;
+font-weight: 700;
+margin-bottom: 4px;
+}
+.title-section p{
+font-size: 14px;
+opacity: 0.9;
+}
+.user-info{
+margin-left: auto;
+text-align: right;
+color: white;
+}
+.user-info h3{
+font-size: 16px;
+font-weight: 600;
+}
+.user-info p{
+font-size: 12px;
+opacity: 0.8;
+}
+/* Contenedor principal*/
+.container{
+max-width: 1400px;
+margin: 0 auto;
+padding: 30px 20px;
+}
+/* Estadísticas*/
+.dashboard-header{
+background: var(--blanco);
+border-radius: 16px;
+padding: 25px;
+margin-bottom: 30px;
+box-shadow: var(--sombra-suave);
+}
+.stats-grid{
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+gap: 18px;
+}
+.stat-card{
+background: var(--blanco);
+padding: 18px;
+border-radius: 12px;
+text-align: center;
+box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+border-left: 4px solid var(--azul-medio);
+}
+.stat-card h3{
+font-size: 28px;
+font-weight: 800;
+color: var(--azul-oscuro);
+margin-bottom: 6px;
+}
+.stat-card p{
+font-size: 13px;
+color:#555;
+}
+/* Filtros*/
+.filters-bar{
+background: var(--blanco);
+border-radius: 12px;
+padding: 18px;
+margin-bottom: 25px;
+box-shadow: var(--sombra-suave);
+display: flex;
+gap: 15px;
+align-items: center;
+flex-wrap: wrap;
+}
+.filter-item{
+display: flex;
+align-items: center;
+gap: 8px;
+}
+.filter-item label{
+font-size: 14px;
+color:#666;
+font-weight: 500;
+}
+.filter-select{
+padding: 8px 15px;
+border: 2px solid var(--gris-suave);
+border-radius: 8px;
+font-size: 14px;
+background: var(--blanco);
+color:#333;
+cursor: pointer;
+transition: all 0.2s ease;
+}
+.filter-select:focus{
+outline: none;
+border-color: var(--azul-medio);
+}
+.search-input{
+width: 100%;
+max-width: 300px;
+padding: 10px 18px;
+border: 2px solid var(--gris-suave);
+border-radius: 25px;
+font-size: 14px;
+background: var(--blanco);
+transition: all 0.2s ease;
+}
+.search-input:focus{
+outline: none;
+border-color: var(--azul-medio);
+box-shadow: 0 0 0 3px rgba(22, 113, 177, 0.1);
+}
+/* Pestañas de equipos*/
+.tabs{
+display: flex;
+gap: 12px;
+margin-bottom: 25px;
+flex-wrap: wrap;
+justify-content: center;
+}
+.tab{
+padding: 14px 26px;
+background-color: var(--azul-claro);
+color: var(--azul-oscuro);
+border: none;
+border-radius: 10px;
+font-weight: 600;
+cursor: pointer;
+transition: all 0.3s ease;
+font-size: 16px;
+}
+.tab:hover{
+background-color: var(--azul-medio);
+color: white;
+}
+.tab.active{
+background-color: var(--azul-medio);
+color: white;
+}
+.content{
+display: none;
+background-color: var(--blanco);
+padding: 25px;
+border-radius: 12px;
+box-shadow: var(--sombra-suave);
+}
+.content.active{
+display: block;
+}
+/* Tarjetas de equipos*/
+.team-card{
+background: var(--blanco);
+border-radius: 16px;
+overflow: hidden;
+box-shadow: var(--sombra-suave);
+transition: all 0.3s ease;
+}
+.team-header{
+padding: 22px;
+color: white;
+position: relative;
+}
+.team-1{ background: linear-gradient(135deg, var(--azul-claro), var(--azul-medio));}
+.team-2{ background: linear-gradient(135deg,#66bb6a, var(--verde));}
+.team-3{ background: linear-gradient(135deg,#d1c4e9, var(--lila));}
+.team-4{ background: linear-gradient(135deg,#b0bec5, var(--gris-azulado)); color: var(--azul-oscuro);}
+.team-title{
+font-size: 20px;
+font-weight: 700;
+margin-bottom: 6px;
+}
+.team-subtitle{
+font-size: 13px;
+opacity: 0.9;
+margin-bottom: 12px;
+display: block;
+}
+.team-content{
+padding: 22px;
+}
+.section{
+margin-bottom: 20px;
+}
+.section-title{
+font-size: 16px;
+font-weight: 600;
+color: var(--azul-oscuro);
+margin-bottom: 10px;
+padding-bottom: 6px;
+border-bottom: 1px solid var(--gris-suave);
+}
+.collapsible{
+cursor: pointer;
+background: var(--gris-fondo);
+padding: 10px;
+border-radius: 8px;
+font-weight: 500;
+color: var(--azul-oscuro);
+margin-bottom: 8px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+.collapsible::after{
+content:'+';
+font-size: 18px;
+transition: transform 0.2s ease;
+}
+.collapsible.active::after{
+content:'−';
+}
+.collapsible-content{
+display: none;
+margin-top: 8px;
+margin-left: 15px;
+}
+.collapsible-content.active{
+display: block;
+}
+.sub-activity{
+padding: 8px 12px;
+margin: 6px 0;
+background: var(--gris-fondo);
+border-radius: 8px;
+font-size: 14px;
+color: var(--azul-oscuro);
+cursor: pointer;
+transition: all 0.2s ease;
+text-align: center;
+}
+.sub-activity:hover{
+background:#d0e8ff;
+transform: translateY(-1px);
+box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+.add-item{
+background:#e3f2fd;
+color: var(--azul-medio);
+font-size: 14px;
+padding: 8px;
+border-radius: 8px;
+text-align: center;
+cursor: pointer;
+margin-top: 8px;
+font-weight: 500;
+}
+.add-item:hover{
+background:#bbdefb;
+}
+/* Modal Base*/
+.modal{
+display: none;
+position: fixed;
+z-index: 1000;
+left: 0;
+top: 0;
+width: 100%;
+height: 100%;
+background-color: rgba(0,0,0,0.5);
+align-items: center;
+justify-content: center;
+overflow-y: auto;
+}
+.modal-content{
+background: var(--blanco);
+padding: 30px;
+border-radius: 12px;
+width: 90%;
+max-width: 600px;
+box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+margin: 20px auto;
+max-height: 90vh;
+overflow-y: auto;
+}
+.modal h3{
+color: var(--azul-oscuro);
+margin-bottom: 15px;
+font-size: 22px;
+}
+.modal input[type="file"]{
+margin: 15px 0;
+width: 100%;
+padding: 10px;
+border: 2px dashed var(--azul-medio);
+border-radius: 8px;
+}
+.modal input[type="text"],
+.modal input[type="number"],
+.modal input[type="date"]{
+width: 100%;
+padding: 10px;
+margin: 8px 0;
+border: 2px solid var(--gris-suave);
+border-radius: 8px;
+font-size: 14px;
+}
+.modal textarea{
+width: 100%;
+padding: 10px;
+margin: 8px 0;
+border: 2px solid var(--gris-suave);
+border-radius: 8px;
+resize: vertical;
+min-height: 80px;
+font-size: 14px;
+}
+.modal-buttons{
+display: flex;
+gap: 10px;
+margin-top: 20px;
+justify-content: flex-end;
+}
+.modal button{
+padding: 10px 20px;
+border: none;
+border-radius: 8px;
+cursor: pointer;
+font-weight: 500;
+font-size: 14px;
+transition: all 0.2s ease;
+}
+.modal button.close{
+background:#6c757d;
+color: white;
+}
+.modal button.close:hover{
+background:#5a6268;
+}
+.modal button.upload{
+background: var(--verde);
+color: white;
+}
+.modal button.upload:hover{
+background:#0a7a42;
+}
+.modal button.delete{
+background: var(--rojo);
+color: white;
+}
+.modal button.delete:hover{
+background:#c0392b;
+}
+.modal button.edit{
+background: var(--naranja);
+color: white;
+}
+.modal button.edit:hover{
+background:#e67e22;
+}
+/* Lista de archivos*/
+.files-list{
+margin-top: 20px;
+}
+.file-item{
+background: var(--gris-fondo);
+padding: 15px;
+margin: 10px 0;
+border-radius: 8px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+transition: all 0.2s ease;
+}
+.file-item:hover{
+background: #e0e7ed;
+transform: translateX(5px);
+}
+.file-info{
+flex: 1;
+}
+.file-name{
+font-weight: 600;
+color: var(--azul-oscuro);
+margin-bottom: 4px;
+}
+.file-meta{
+font-size: 12px;
+color: #666;
+}
+.file-actions{
+display: flex;
+gap: 8px;
+}
+.file-actions button{
+padding: 6px 12px;
+border: none;
+border-radius: 6px;
+cursor: pointer;
+font-size: 12px;
+transition: all 0.2s ease;
+}
+.btn-view{
+background: var(--azul-medio);
+color: white;
+}
+.btn-view:hover{
+background: var(--azul-oscuro);
+}
+.btn-edit{
+background: var(--naranja);
+color: white;
+}
+.btn-edit:hover{
+background:#e67e22;
+}
+.btn-delete{
+background: var(--rojo);
+color: white;
+}
+.btn-delete:hover{
+background:#c0392b;
+}
+/* Formulario en modal*/
+.form-group{
+margin-bottom: 15px;
+}
+.form-group label{
+display: block;
+margin-bottom: 5px;
+font-weight: 500;
+color: var(--azul-oscuro);
+font-size: 14px;
+}
+/* Loading spinner*/
+.loading{
+display: none;
+text-align: center;
+padding: 20px;
+}
+.spinner{
+border: 4px solid var(--gris-suave);
+border-top: 4px solid var(--azul-medio);
+border-radius: 50%;
+width: 40px;
+height: 40px;
+animation: spin 1s linear infinite;
+margin: 0 auto;
+}
+@keyframes spin{
+0%{ transform: rotate(0deg); }
+100%{ transform: rotate(360deg); }
+}
+/* Responsive*/
+@media(max-width: 768px){
+.tabs{
+flex-direction: column;
+align-items: center;
+}
+.header-content{
+flex-direction: column;
+text-align: center;
+gap: 15px;
+}
+.filters-bar{
+flex-direction: column;
+align-items: stretch;
+}
+.file-item{
+flex-direction: column;
+align-items: flex-start;
+gap: 10px;
+}
+.file-actions{
+width: 100%;
+justify-content: flex-start;
+}
+}
+
+/* ============================================
+   ESTILOS DE AUTENTICACIÓN
+   ============================================ */
+
+/* Contenedor de login */
+#loginContainer {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, var(--azul-oscuro) 0%, var(--azul-medio) 100%);
+  z-index: 10000;
+  justify-content: center;
+  align-items: center;
+}
+
+#loginContainer.active {
+  display: flex !important;
+}
+
+/* Tarjeta de login */
+.login-card {
+  background: white;
+  border-radius: 20px;
+  padding: 50px 40px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  max-width: 450px;
+  width: 90%;
+  animation: slideIn 0.4s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.login-logo {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, var(--azul-oscuro), var(--azul-medio));
+  border-radius: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  margin-bottom: 15px;
+  box-shadow: 0 8px 16px rgba(22, 113, 177, 0.3);
+}
+
+.login-header h2 {
+  font-size: 24px;
+  color: var(--azul-oscuro);
+  margin-bottom: 8px;
+}
+
+.login-header p {
+  font-size: 14px;
+  color: #666;
+}
+
+/* Formulario de login */
+.login-form {
+  margin-bottom: 25px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--azul-oscuro);
+  margin-bottom: 8px;
+}
+
+.form-input {
+  width: 100%;
+  padding: 14px 18px;
+  border: 2px solid var(--gris-suave);
+  border-radius: 10px;
+  font-size: 15px;
+  font-family: 'Poppins', sans-serif;
+  transition: all 0.3s ease;
+  background-color: #f8f9fa;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--azul-medio);
+  background-color: white;
+  box-shadow: 0 0 0 4px rgba(22, 113, 177, 0.1);
+}
+
+.form-input::placeholder {
+  color: #aaa;
+}
+
+/* Botones de login */
+.btn-login {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 12px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--azul-medio), var(--azul-oscuro));
+  color: white;
+  box-shadow: 0 4px 15px rgba(22, 113, 177, 0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(22, 113, 177, 0.4);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background: white;
+  color: var(--azul-medio);
+  border: 2px solid var(--azul-claro);
+}
+
+.btn-secondary:hover {
+  background: var(--azul-claro);
+  color: var(--azul-oscuro);
+  border-color: var(--azul-medio);
+}
+
+.btn-link {
+  background: none;
+  border: none;
+  color: var(--azul-medio);
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 0;
+  margin-top: 10px;
+}
+
+.btn-link:hover {
+  color: var(--azul-oscuro);
+}
+
+/* Divisor */
+.login-divider {
+  text-align: center;
+  margin: 25px 0;
+  position: relative;
+  color: #999;
+  font-size: 13px;
+}
+
+.login-divider::before,
+.login-divider::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 42%;
+  height: 1px;
+  background: var(--gris-suave);
+}
+
+.login-divider::before {
+  left: 0;
+}
+
+.login-divider::after {
+  right: 0;
+}
+
+/* Mensajes de estado */
+.login-message {
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  text-align: center;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.login-message.success {
+  background: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.login-message.error {
+  background: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+.login-message.info {
+  background: #d1ecf1;
+  color: #0c5460;
+  border: 1px solid #bee5eb;
+}
+
+/* Loading spinner en login */
+.login-loading {
+  display: none;
+  text-align: center;
+  padding: 20px;
+}
+
+.login-loading.active {
+  display: block;
+}
+
+.login-loading .spinner {
+  width: 50px;
+  height: 50px;
+  margin: 0 auto 15px;
+}
+
+/* Botón de logout en header */
+.btn-logout {
+  background: rgba(255,255,255,0.2);
+  color: white;
+  border: 1px solid rgba(255,255,255,0.4);
+  padding: 8px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-left: 15px;
+}
+
+.btn-logout:hover {
+  background: rgba(255,255,255,0.3);
+  border-color: rgba(255,255,255,0.6);
+}
+
+/* Contenedor principal oculto por defecto */
+#mainApp {
+  display: none;
+}
+
+#mainApp.active {
+  display: block;
+}
+
+/* Responsivo para móviles */
+@media (max-width: 768px) {
+  .login-card {
+    padding: 40px 30px;
+    max-width: 95%;
+  }
+  
+  .login-header h2 {
+    font-size: 20px;
+  }
+  
+  .login-logo {
+    width: 60px;
+    height: 60px;
+    font-size: 24px;
+  }
+}
+</style>
+</head>
+<body>
+<!-- ============================================
+     PANTALLA DE LOGIN
+     ============================================ -->
+<div id="loginContainer" class="active">
+  <div class="login-card">
+    <div class="login-header">
+      <div class="login-logo">🔐</div>
+      <h2>Sistema de Evidencias</h2>
+      <p>Subsecretaría de Infraestructura del Transporte</p>
+    </div>
+
+    <!-- Mensaje de estado -->
+    <div id="loginMessage" class="login-message" style="display:none;"></div>
+
+    <!-- Formulario de login -->
+    <div id="loginFormSection">
+      <form id="loginForm" class="login-form" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label for="loginEmail">Correo Electrónico</label>
+          <input 
+            type="email" 
+            id="loginEmail" 
+            class="form-input" 
+            placeholder="nombre@valledelcauca.gov.co"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Contraseña</label>
+          <input 
+            type="password" 
+            id="loginPassword" 
+            class="form-input" 
+            placeholder="Mínimo 6 caracteres"
+            required
+            minlength="6"
+          />
+        </div>
+        <button type="submit" class="btn-login btn-primary">
+          🔓 Iniciar Sesión
+        </button>
+      </form>
+
+      <div class="login-divider">o</div>
+
+      <button type="button" class="btn-login btn-secondary" onclick="sendMagicLink()">
+        ✉️ Enviar enlace mágico
+      </button>
+
+      <div style="text-align:center; margin-top:20px;">
+        <button type="button" class="btn-link" onclick="showRegisterForm()">
+          ¿Primera vez? Registrarse
+        </button>
+      </div>
+    </div>
+
+    <!-- Formulario de registro -->
+    <div id="registerFormSection" style="display:none;">
+      <form id="registerForm" class="login-form" onsubmit="handleRegister(event)">
+        <div class="form-group">
+          <label for="registerEmail">Correo Electrónico Institucional</label>
+          <input 
+            type="email" 
+            id="registerEmail" 
+            class="form-input" 
+            placeholder="nombre@valledelcauca.gov.co"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label for="registerPassword">Contraseña</label>
+          <input 
+            type="password" 
+            id="registerPassword" 
+            class="form-input" 
+            placeholder="Mínimo 6 caracteres"
+            required
+            minlength="6"
+          />
+        </div>
+        <div class="form-group">
+          <label for="registerPasswordConfirm">Confirmar Contraseña</label>
+          <input 
+            type="password" 
+            id="registerPasswordConfirm" 
+            class="form-input" 
+            placeholder="Repite tu contraseña"
+            required
+            minlength="6"
+          />
+        </div>
+        <button type="submit" class="btn-login btn-primary">
+          📝 Registrarse
+        </button>
+      </form>
+
+      <div style="text-align:center; margin-top:20px;">
+        <button type="button" class="btn-link" onclick="showLoginForm()">
+          ← Volver al inicio de sesión
+        </button>
+      </div>
+    </div>
+
+    <!-- Indicador de carga -->
+    <div id="loginLoading" class="login-loading">
+      <div class="spinner"></div>
+      <p>Procesando...</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================
+     APLICACIÓN PRINCIPAL (oculta hasta login exitoso)
+     ============================================ -->
+<div id="mainApp">
+<!-- Encabezado-->
+<header class="header">
+<div class="header-content">
+<div class="logo-section">
+<div class="escudo">VALLE</div>
+<div class="title-section">
+<h1>Subsecretaría de Infraestructura del Transporte</h1>
+<p>— Evidencias de Equipos Ágiles —</p>
+</div>
+</div>
+<div class="user-info">
+<h3 id="userName">Usuario</h3>
+<p>Última actualización: <span id="lastUpdate">Hoy</span></p>
+</div>
+</div>
+</header>
+<div class="container">
+<!-- Estadísticas-->
+<div class="dashboard-header">
+<div class="stats-grid">
+<div class="stat-card">
+<h3 id="totalFiles">0</h3>
+<p>Total Evidencias</p>
+</div>
+<div class="stat-card">
+<h3 id="todayFiles">0</h3>
+<p>Subidas Hoy</p>
+</div>
+</div>
+</div>
+<!-- Filtros-->
+<div class="filters-bar">
+<div class="filter-item">
+<label>Período:</label>
+<select class="filter-select" id="periodFilter">
+<option>Este mes</option>
+<option>Último trimestre</option>
+<option>Este año</option>
+</select>
+</div>
+<div>
+<input type="text" class="search-input" id="searchInput" placeholder="Buscar archivos..."/>
+</div>
+</div>
+<!-- Pestañas de equipos-->
+<div class="tabs">
+<button class="tab active" onclick="openTab(event,'equipo1')">🚢 Transporte Multimodal</button>
+<button class="tab" onclick="openTab(event,'equipo2')">🛣️ Gestión Vial Integral</button>
+<button class="tab" onclick="openTab(event,'equipo3')">🔧 Mantenimiento y Atención de Emergencias</button>
+<button class="tab" onclick="openTab(event,'equipo4')">📋 Supervisión de Proyectos</button>
+</div>
+
+<!-- Contenido: Equipo 1 -->
+<div id="equipo1" class="content active">
+  <div class="team-card team-1">
+    <div class="team-header">
+      <h2 class="team-title">Transporte Multimodal</h2>
+      <p class="team-subtitle">Gestión integral del transporte aeroportuario, férreo, fluvial y marítimo</p>
+    </div>
+    <div class="team-content">
+      <div class="section">
+        <div class="collapsible" onclick="toggleCollapse('aeroportuario')">
+          Modo Aeroportuario
+        </div>
+        <div id="aeroportuario" class="collapsible-content">
+          <div class="sub-activity" onclick="openUploadModal('Aeropuerto Alfonso Bonilla Aragón', 'Equipo 1')">Aeropuerto Alfonso Bonilla Aragón</div>
+          <div class="sub-activity" onclick="openUploadModal('Aeropuerto de Buenaventura', 'Equipo 1')">Aeropuerto de Buenaventura</div>
+          <div class="sub-activity" onclick="openUploadModal('Aeropuerto de Cartago', 'Equipo 1')">Aeropuerto de Cartago</div>
+          <div class="sub-activity" onclick="openUploadModal('Aeródromo de Juanchaco', 'Equipo 1')">Aeródromo de Juanchaco</div>
+          <div class="add-item" onclick="addItem('aeroportuario','Nuevo Aeropuerto')">+ Agregar nuevo aeropuerto</div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="collapsible" onclick="toggleCollapse('ferreo')">
+          Modo Férreo
+        </div>
+        <div id="ferreo" class="collapsible-content">
+          <div class="sub-activity" onclick="openUploadModal('Tren de Cercanías del Valle', 'Equipo 1')">Tren de Cercanías del Valle</div>
+          <div class="sub-activity" onclick="openUploadModal('Tren del Pacífico', 'Equipo 1')">Tren del Pacífico</div>
+          <div class="sub-activity" onclick="openUploadModal('Tren Turístico', 'Equipo 1')">Tren Turístico</div>
+          <div class="add-item" onclick="addItem('ferreo','Nuevo Tren')">+ Agregar nuevo tren</div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="collapsible" onclick="toggleCollapse('fluvial')">
+          Modo Fluvial
+        </div>
+        <div id="fluvial" class="collapsible-content">
+          <div class="sub-activity" onclick="openUploadModal('Barcaza Caramanta', 'Equipo 1')">Barcaza Caramanta</div>
+          <div class="add-item" onclick="addItem('fluvial','Nuevo componente fluvial')">+ Agregar nuevo componente</div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="collapsible" onclick="toggleCollapse('maritimo')">
+          Modo Marítimo
+        </div>
+        <div id="maritimo" class="collapsible-content">
+          <div class="sub-activity" onclick="openUploadModal('Buque ARC Valle del Cauca', 'Equipo 1')">Buque ARC Valle del Cauca</div>
+          <div class="sub-activity" onclick="openUploadModal('Convenio con Distrito de Buenaventura', 'Equipo 1')">Convenio con Distrito de Buenaventura</div>
+          <div class="sub-activity" onclick="openUploadModal('Embarcadero Turístico', 'Equipo 1')">Embarcadero Turístico</div>
+          <div class="sub-activity" onclick="openUploadModal('Marina', 'Equipo 1')">Marina</div>
+          <div class="sub-activity" onclick="openUploadModal('Muelles de Cabotaje', 'Equipo 1')">Muelles de Cabotaje</div>
+          <div class="sub-activity" onclick="openUploadModal('Profundización Canal de Acceso', 'Equipo 1')">Profundización Canal de Acceso</div>
+          <div class="add-item" onclick="addItem('maritimo','Nuevo componente marítimo')">+ Agregar nuevo componente</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Contenido: Equipo 2 -->
+<div id="equipo2" class="content">
+  <div class="team-card team-2">
+    <div class="team-header">
+      <h2 class="team-title">Gestión Vial Integral</h2>
+      <p class="team-subtitle">Administración y control de la infraestructura vial</p>
+    </div>
+    <div class="team-content">
+      <div class="section">
+        <div class="section-title">Gestión de Información Vial</div>
+        <div class="sub-activity" onclick="openUploadModal('Inventario vial', 'Equipo 2')">Inventario vial</div>
+        <div class="sub-activity" onclick="openUploadModal('Sistema de información geográfica', 'Equipo 2')">Sistema de información geográfica</div>
+        <div class="add-item" onclick="addItem('infoVial','Nuevo ítem')">+ Agregar nuevo ítem</div>
+      </div>
+      <div class="section">
+        <div class="section-title">Gestión de Permisos</div>
+        <div class="sub-activity" onclick="openUploadModal('Permiso ocupación del derecho de vía', 'Equipo 2')">Permiso ocupación del derecho de vía</div>
+        <div class="sub-activity" onclick="openUploadModal('Permiso eventos deportivos', 'Equipo 2')">Permiso eventos deportivos</div>
+        <div class="add-item" onclick="addItem('permisos','Nuevo permiso')">+ Agregar nuevo permiso</div>
+      </div>
+      <div class="section">
+        <div class="section-title">Gestión de Accidentalidad</div>
+        <div class="sub-activity" onclick="openUploadModal('Reportes periódicos', 'Equipo 2')">Reportes periódicos</div>
+        <div class="sub-activity" onclick="openUploadModal('Visor Geográfico Accidentalidad', 'Equipo 2')">Visor Geográfico Accidentalidad</div>
+        <div class="add-item" onclick="addItem('accidentalidad','Nuevo reporte')">+ Agregar nuevo reporte</div>
+      </div>
+      <div class="section">
+        <div class="collapsible" onclick="toggleCollapse('concesiones')">
+          Concesiones
+        </div>
+        <div id="concesiones" class="collapsible-content">
+          <div class="sub-activity" onclick="openUploadModal('Concesión de la Malla Vial del Valle del Cauca', 'Equipo 2')">Concesión de la Malla Vial del Valle del Cauca</div>
+          <div class="sub-activity" onclick="openUploadModal('Concesión Buenaventura-Buga', 'Equipo 2')">Concesión Buenaventura-Buga</div>
+          <div class="sub-activity" onclick="openUploadModal('Concesión Doble Calzada Buga-Tuluá-La Paila-La Victoria', 'Equipo 2')">Concesión Doble Calzada Buga-Tuluá-La Paila-La Victoria</div>
+          <div class="sub-activity" onclick="openUploadModal('Concesión Mulalo - Loboguerrero', 'Equipo 2')">Concesión Mulalo - Loboguerrero</div>
+          <div class="sub-activity" onclick="openUploadModal('Programa Vías del Samán', 'Equipo 2')">Programa Vías del Samán</div>
+          <div class="add-item" onclick="addItem('concesiones','Nueva concesión')">+ Agregar nueva concesión</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Contenido: Equipo 3 -->
+<div id="equipo3" class="content">
+  <div class="team-card team-3">
+    <div class="team-header">
+      <h2 class="team-title">Mantenimiento y Atención de Emergencias</h2>
+      <p class="team-subtitle">Mantenimiento preventivo y atención de emergencias</p>
+    </div>
+    <div class="team-content">
+      <div class="section">
+        <div class="section-title">Mantenimiento periódico</div>
+        <div class="sub-activity" onclick="openUploadModal('Programación', 'Equipo 3')">Programación</div>
+        <div class="sub-activity" onclick="openUploadModal('Informe de avance', 'Equipo 3')">Informe de avance</div>
+        <div class="add-item" onclick="addItem('mantenimientoPeriodico','Nuevo ítem')">+ Agregar nuevo ítem</div>
+      </div>
+      <div class="section">
+        <div class="section-title">Mantenimiento rutinario</div>
+        <div class="sub-activity" onclick="openUploadModal('Programación', 'Equipo 3')">Programación</div>
+        <div class="sub-activity" onclick="openUploadModal('Informe de avance', 'Equipo 3')">Informe de avance</div>
+        <div class="add-item" onclick="addItem('mantenimientoRutinario','Nuevo ítem')">+ Agregar nuevo ítem</div>
+      </div>
+      <div class="section">
+        <div class="section-title">Atención de emergencias</div>
+        <div class="sub-activity" onclick="openUploadModal('Inventario emergencias', 'Equipo 3')">Inventario emergencias</div>
+        <div class="sub-activity" onclick="openUploadModal('Emergencias atendidas', 'Equipo 3')">Emergencias atendidas</div>
+        <div class="sub-activity" onclick="openUploadModal('Emergencias por atender', 'Equipo 3')">Emergencias por atender</div>
+        <div class="add-item" onclick="addItem('atencionEmergencias','Nuevo ítem')">+ Agregar nuevo ítem</div>
+      </div>
+      <div class="section">
+        <div class="section-title">Maquinaria Amarilla</div>
+        <div class="sub-activity" onclick="openUploadModal('Informe semanal', 'Equipo 3')">Informe semanal</div>
+        <div class="sub-activity" onclick="openUploadModal('Informe kilómetros mantenimiento', 'Equipo 3')">Informe kilómetros mantenimiento</div>
+        <div class="sub-activity" onclick="openUploadModal('Inventario maquinaria', 'Equipo 3')">Inventario maquinaria</div>
+        <div class="add-item" onclick="addItem('maquinariaAmarilla','Nuevo ítem')">+ Agregar nuevo ítem</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Contenido: Equipo 4 -->
+<div id="equipo4" class="content">
+  <div class="team-card team-4">
+    <div class="team-header">
+      <h2 class="team-title">Supervisión de Proyectos</h2>
+      <p class="team-subtitle">Control y seguimiento integral de proyectos</p>
+    </div>
+    <div class="team-content">
+      <div class="section">
+        <div class="collapsible" onclick="toggleCollapse('obra')">
+          Obra
+        </div>
+        <div id="obra" class="collapsible-content">
+          <div class="sub-activity" onclick="openUploadModal('Obra - Información General', 'Equipo 4')">Información General</div>
+          <div class="sub-activity" onclick="openUploadModal('Obra - Información Legal', 'Equipo 4')">Información Legal</div>
+          <div class="sub-activity" onclick="openUploadModal('Obra - Información Financiera', 'Equipo 4')">Información Financiera</div>
+          <div class="sub-activity" onclick="openUploadModal('Obra - Información Técnica', 'Equipo 4')">Información Técnica</div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="collapsible" onclick="toggleCollapse('interventoria')">
+          Interventoría
+        </div>
+        <div id="interventoria" class="collapsible-content">
+          <div class="sub-activity" onclick="openUploadModal('Interventoría - Información General', 'Equipo 4')">Información General</div>
+          <div class="sub-activity" onclick="openUploadModal('Interventoría - Información Legal', 'Equipo 4')">Información Legal</div>
+          <div class="sub-activity" onclick="openUploadModal('Interventoría - Información Financiera', 'Equipo 4')">Información Financiera</div>
+          <div class="sub-activity" onclick="openUploadModal('Interventoría - Información Técnica', 'Equipo 4')">Información Técnica</div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="collapsible" onclick="toggleCollapse('gerencia')">
+          Gerencia
+        </div>
+        <div id="gerencia" class="collapsible-content">
+          <div class="sub-activity" onclick="openUploadModal('Gerencia - Información General', 'Equipo 4')">Información General</div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="collapsible" onclick="toggleCollapse('convenio')">
+          Convenio
+        </div>
+        <div id="convenio" class="collapsible-content">
+          <div class="sub-activity" onclick="openUploadModal('Convenio - Información Legal', 'Equipo 4')">Información Legal</div>
+          <div class="sub-activity" onclick="openUploadModal('Convenio - Información Financiera', 'Equipo 4')">Información Financiera</div>
+          <div class="sub-activity" onclick="openUploadModal('Convenio - Información Técnica', 'Equipo 4')">Información Técnica</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<!-- Modal de subida/gestión de archivos-->
+<div id="uploadModal" class="modal">
+<div class="modal-content">
+<h3 id="modalTitle">Gestión de Evidencias</h3>
+<p id="modalSubtitle">Actividad seleccionada</p>
+
+<!-- Formulario de subida -->
+<div id="uploadForm">
+<div class="form-group">
+<label>📁 Seleccionar archivo(s):</label>
+<input type="file" id="fileUpload" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.dwg,.mp4,.jpg,.png,.jpeg"/>
+</div>
+<div class="form-group">
+<label>📝 Descripción:</label>
+<textarea id="fileDescription" placeholder="Descripción del archivo o evidencia..."></textarea>
+</div>
+<div class="form-group">
+<label>📅 Fecha:</label>
+<input type="date" id="fileDate"/>
+</div>
+<div class="loading" id="uploadLoading">
+<div class="spinner"></div>
+<p>Subiendo archivos...</p>
+</div>
+</div>
+
+<!-- Lista de archivos -->
+<div id="filesList" class="files-list"></div>
+
+<div class="modal-buttons">
+<button class="close" onclick="closeModal()">Cerrar</button>
+<button class="upload" id="uploadBtn" onclick="uploadFiles()">📤 Subir Archivos</button>
+</div>
+</div>
+</div>
+
+<!-- Modal de edición -->
+<div id="editModal" class="modal">
+<div class="modal-content">
+<h3>✏️ Editar Evidencia</h3>
+<div class="form-group">
+<label>Nombre del archivo:</label>
+<input type="text" id="editFileName" readonly/>
+</div>
+<div class="form-group">
+<label>Descripción:</label>
+<textarea id="editDescription"></textarea>
+</div>
+<div class="form-group">
+<label>Fecha:</label>
+<input type="date" id="editDate"/>
+</div>
+<div class="form-group">
+<label>Reemplazar archivo (opcional):</label>
+<input type="file" id="editFile"/>
+</div>
+<div class="loading" id="editLoading">
+<div class="spinner"></div>
+<p>Actualizando archivo...</p>
+</div>
+<div class="modal-buttons">
+<button class="close" onclick="closeEditModal()">Cancelar</button>
+<button class="edit" onclick="saveEdit()">💾 Guardar Cambios</button>
+</div>
+</div>
+</div>
+
+
+<!-- Incluir Supabase JS -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+// Configuración de Supabase
+const SUPABASE_URL = 'https://kzoljkoesajplosxqtps.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt6b2xqa29lc2FqcGxvc3hxdHBzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Njc3NDczODIsImV4cCI6MjA4MzMyMzM4Mn0.elKedLBtl75fnvCeI6jKPQCwsxws7fYmxAMstCE-sHU';
+const BUCKET_NAME = 'evidencias';
+
+// Inicializar Supabase
+const sbClient = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+// Función para sanitizar nombres de archivos/carpetas
+function sanitizePath(str) {
+  return str
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '') // Eliminar tildes
+    .replace(/ñ/gi, 'n') // Reemplazar ñ con n
+    .replace(/[^a-zA-Z0-9._-]/g, '_') // Reemplazar caracteres no permitidos con _
+    .replace(/_+/g, '_') // Reemplazar múltiples _ con uno solo
+    .replace(/^_|_$/g, ''); // Eliminar _ al inicio y final
+}
+
+// ============================================
+// SISTEMA DE AUTENTICACIÓN
+// ============================================
+
+// Variables de sesión
+let currentUser = null;
+let userSession = null;
+
+// Verificar sesión al cargar la página
+document.addEventListener('DOMContentLoaded', async function() {
+  await checkAuth();
+});
+
+// Verificar si el usuario está autenticado
+async function checkAuth() {
+  try {
+    // Obtener sesión actual
+    const { data: { session }, error } = await sbClient.auth.getSession();
+    
+    if (error) throw error;
+    
+    if (session && session.user) {
+      // Verificar si el usuario está en la lista blanca
+      const isAuthorized = await checkWhitelist(session.user.email);
+      
+      if (isAuthorized) {
+        currentUser = session.user;
+        userSession = session;
+        showApp();
+        updateUserInfo();
+      } else {
+        showMessage('error', 'Tu correo no está autorizado para acceder a este sistema.');
+        await sbClient.auth.signOut();
+        showLogin();
+      }
+    } else {
+      showLogin();
+    }
+  } catch (error) {
+    console.error('Error verificando autenticación:', error);
+    showLogin();
+  }
+}
+
+// Verificar si el email está en la lista blanca
+async function checkWhitelist(email) {
+  try {
+    const { data, error } = await sbClient
+      .from('usuarios_autorizados')
+      .select('email, activo')
+      .eq('email', email)
+      .eq('activo', true)
+      .single();
+    
+    if (error) {
+      if (error.code === 'PGRST116') {
+        // No se encontró el email en la lista
+        return false;
+      }
+      throw error;
+    }
+    
+    return data ? true : false;
+  } catch (error) {
+    console.error('Error verificando lista blanca:', error);
+    return false;
+  }
+}
+
+// Mostrar pantalla de login
+function showLogin() {
+  document.getElementById('loginContainer').classList.add('active');
+  document.getElementById('mainApp').classList.remove('active');
+}
+
+// Mostrar aplicación principal
+function showApp() {
+  document.getElementById('loginContainer').classList.remove('active');
+  document.getElementById('mainApp').classList.add('active');
+  
+  // Cargar datos de la aplicación
+  loadStatistics();
+  setupSearchFilter();
+  const today = new Date().toISOString().split('T')[0];
+  const dateInput = document.getElementById('fileDate');
+  if (dateInput) dateInput.value = today;
+}
+
+// Actualizar información del usuario en el header
+function updateUserInfo() {
+  if (!currentUser) return;
+  
+  const userInfoDiv = document.querySelector('.user-info');
+  if (userInfoDiv) {
+    const email = currentUser.email || 'Usuario';
+    const nombre = email.split('@')[0].replace(/\./g, ' ');
+    
+    userInfoDiv.innerHTML = `
+      <h3>👤 ${nombre}</h3>
+      <p>${email}</p>
+      <button class="btn-logout" onclick="handleLogout()">🚪 Cerrar Sesión</button>
+    `;
+  }
+}
+
+// Manejar login con email y contraseña
+async function handleLogin(event) {
+  event.preventDefault();
+  
+  const email = document.getElementById('loginEmail').value.trim();
+  const password = document.getElementById('loginPassword').value;
+  
+  showLoading(true);
+  
+  try {
+    // Verificar primero si el email está en la lista blanca
+    const isAuthorized = await checkWhitelist(email);
+    
+    if (!isAuthorized) {
+      showMessage('error', '❌ Tu correo no está autorizado para acceder a este sistema. Contacta al administrador.');
+      showLoading(false);
+      return;
+    }
+    
+    // Intentar iniciar sesión
+    const { data, error } = await sbClient.auth.signInWithPassword({
+      email: email,
+      password: password
+    });
+    
+    if (error) throw error;
+    
+    if (data.user) {
+      currentUser = data.user;
+      userSession = data.session;
+      showMessage('success', '✅ Inicio de sesión exitoso. Bienvenido!');
+      
+      setTimeout(() => {
+        showApp();
+        updateUserInfo();
+      }, 1000);
+    }
+  } catch (error) {
+    console.error('Error en login:', error);
+    
+    if (error.message.includes('Invalid login credentials')) {
+      showMessage('error', '❌ Credenciales incorrectas. Verifica tu email y contraseña.');
+    } else if (error.message.includes('Email not confirmed')) {
+      showMessage('error', '⚠️ Debes confirmar tu correo electrónico. Revisa tu bandeja de entrada.');
+    } else {
+      showMessage('error', '❌ Error: ' + error.message);
+    }
+  } finally {
+    showLoading(false);
+  }
+}
+
+// Manejar registro de nuevo usuario
+async function handleRegister(event) {
+  event.preventDefault();
+  
+  const email = document.getElementById('registerEmail').value.trim();
+  const password = document.getElementById('registerPassword').value;
+  const passwordConfirm = document.getElementById('registerPasswordConfirm').value;
+  
+  // Validar que las contraseñas coincidan
+  if (password !== passwordConfirm) {
+    showMessage('error', '❌ Las contraseñas no coinciden');
+    return;
+  }
+  
+  showLoading(true);
+  
+  try {
+    // Verificar primero si el email está en la lista blanca
+    const isAuthorized = await checkWhitelist(email);
+    
+    if (!isAuthorized) {
+      showMessage('error', '❌ Tu correo no está autorizado. Solo empleados de la Subsecretaría pueden registrarse. Contacta al administrador.');
+      showLoading(false);
+      return;
+    }
+    
+    // Registrar nuevo usuario
+    const { data, error } = await sbClient.auth.signUp({
+      email: email,
+      password: password
+    });
+    
+    if (error) throw error;
+    
+    if (data.user) {
+      // Verificar si requiere confirmación de email
+      if (data.session) {
+        // Login automático exitoso
+        currentUser = data.user;
+        userSession = data.session;
+        showMessage('success', '✅ Registro exitoso! Bienvenido.');
+        
+        setTimeout(() => {
+          showApp();
+          updateUserInfo();
+        }, 1500);
+      } else {
+        // Requiere confirmación de email
+        showMessage('info', '📧 Te hemos enviado un email de confirmación. Revisa tu bandeja de entrada y haz clic en el enlace para activar tu cuenta.');
+        
+        setTimeout(() => {
+          showLoginForm();
+        }, 3000);
+      }
+    }
+  } catch (error) {
+    console.error('Error en registro:', error);
+    
+    if (error.message.includes('already registered')) {
+      showMessage('error', '⚠️ Este correo ya está registrado. Usa "Iniciar Sesión" o recupera tu contraseña.');
+    } else {
+      showMessage('error', '❌ Error: ' + error.message);
+    }
+  } finally {
+    showLoading(false);
+  }
+}
+
+// Enviar magic link (enlace mágico)
+async function sendMagicLink() {
+  const email = document.getElementById('loginEmail').value.trim();
+  
+  if (!email) {
+    showMessage('error', '⚠️ Por favor ingresa tu correo electrónico');
+    return;
+  }
+  
+  showLoading(true);
+  
+  try {
+    // Verificar primero si el email está en la lista blanca
+    const isAuthorized = await checkWhitelist(email);
+    
+    if (!isAuthorized) {
+      showMessage('error', '❌ Tu correo no está autorizado. Contacta al administrador.');
+      showLoading(false);
+      return;
+    }
+    
+    // Enviar magic link
+    const { error } = await sbClient.auth.signInWithOtp({
+      email: email,
+      options: {
+        emailRedirectTo: window.location.origin
+      }
+    });
+    
+    if (error) throw error;
+    
+    showMessage('success', '✅ Te hemos enviado un enlace mágico a tu correo. Revisa tu bandeja de entrada y haz clic en el enlace para iniciar sesión.');
+  } catch (error) {
+    console.error('Error enviando magic link:', error);
+    showMessage('error', '❌ Error: ' + error.message);
+  } finally {
+    showLoading(false);
+  }
+}
+
+// Cerrar sesión
+async function handleLogout() {
+  try {
+    const { error } = await sbClient.auth.signOut();
+    if (error) throw error;
+    
+    currentUser = null;
+    userSession = null;
+    
+    showMessage('info', '👋 Sesión cerrada correctamente');
+    
+    setTimeout(() => {
+      showLogin();
+      // Limpiar formularios
+      document.getElementById('loginForm').reset();
+      document.getElementById('registerForm').reset();
+    }, 1000);
+  } catch (error) {
+    console.error('Error al cerrar sesión:', error);
+    alert('Error al cerrar sesión: ' + error.message);
+  }
+}
+
+// Mostrar formulario de registro
+function showRegisterForm() {
+  document.getElementById('loginFormSection').style.display = 'none';
+  document.getElementById('registerFormSection').style.display = 'block';
+  document.getElementById('loginMessage').style.display = 'none';
+}
+
+// Mostrar formulario de login
+function showLoginForm() {
+  document.getElementById('loginFormSection').style.display = 'block';
+  document.getElementById('registerFormSection').style.display = 'none';
+  document.getElementById('loginMessage').style.display = 'none';
+}
+
+// Mostrar mensaje en pantalla de login
+function showMessage(type, message) {
+  const messageDiv = document.getElementById('loginMessage');
+  messageDiv.className = `login-message ${type}`;
+  messageDiv.textContent = message;
+  messageDiv.style.display = 'block';
+  
+  // Ocultar automáticamente después de 8 segundos
+  setTimeout(() => {
+    messageDiv.style.display = 'none';
+  }, 8000);
+}
+
+// Mostrar/ocultar indicador de carga
+function showLoading(show) {
+  const loadingDiv = document.getElementById('loginLoading');
+  const loginSection = document.getElementById('loginFormSection');
+  const registerSection = document.getElementById('registerFormSection');
+  
+  if (show) {
+    loadingDiv.classList.add('active');
+    loginSection.style.display = 'none';
+    registerSection.style.display = 'none';
+  } else {
+    loadingDiv.classList.remove('active');
+    // Mostrar el formulario que estaba activo
+    if (registerSection.style.display === 'none') {
+      loginSection.style.display = 'block';
+    } else {
+      registerSection.style.display = 'block';
+    }
+  }
+}
+
+// Escuchar cambios en el estado de autenticación
+sbClient.auth.onAuthStateChange((event, session) => {
+  console.log('Auth event:', event);
+  
+  if (event === 'SIGNED_IN' && session) {
+    checkAuth();
+  } else if (event === 'SIGNED_OUT') {
+    currentUser = null;
+    userSession = null;
+    showLogin();
+  }
+});
+
+// Variables globales
+let currentActivity = '';
+let currentTeam = '';
+let currentEditFileId = null;
+let allFiles = [];
+
+// El DOMContentLoaded original ahora está integrado en checkAuth() y showApp()
+// document.addEventListener('DOMContentLoaded', function() {
+//   loadStatistics();
+//   setupSearchFilter();
+//   const today = new Date().toISOString().split('T')[0];
+//   document.getElementById('fileDate').value = today;
+// });
+
+function openTab(evt, tabName){
+  const tabs = document.getElementsByClassName("tab");
+  for(let i = 0; i < tabs.length; i++){ tabs[i].classList.remove("active"); }
+  const contents = document.getElementsByClassName("content");
+  for(let i = 0; i < contents.length; i++){ contents[i].classList.remove("active"); }
+  document.getElementById(tabName).classList.add("active");
+  evt.currentTarget.classList.add("active");
+}
+
+function toggleCollapse(id){
+  const element = document.getElementById(id);
+  const button = event.target;
+  button.classList.toggle("active");
+  element.classList.toggle("active");
+}
+
+function addItem(sectionId, defaultName){
+  const newItem = prompt("Ingrese el nombre del nuevo ítem:", defaultName);
+  if(newItem && newItem.trim()){
+    const container = document.getElementById(sectionId);
+    const div = document.createElement("div");
+    div.className = "sub-activity";
+    div.textContent = newItem.trim();
+    div.onclick = function(){ openUploadModal(newItem.trim(), 'Personalizado'); };
+    if(container){ container.appendChild(div); }
+  }
+}
+
+function openUploadModal(activityName, teamName){
+  currentActivity = activityName;
+  currentTeam = teamName;
+  document.getElementById("modalTitle").innerText = "📋 " + activityName;
+  document.getElementById("modalSubtitle").innerText = "Equipo: " + teamName;
+  document.getElementById("uploadModal").style.display = "flex";
+  document.getElementById("uploadForm").style.display = "block";
+  document.getElementById("uploadLoading").style.display = "none";
+  document.getElementById("uploadBtn").style.display = "inline-block";
+  loadFiles(activityName, teamName);
+}
+
+function closeModal(){
+  document.getElementById("uploadModal").style.display = "none";
+  document.getElementById("fileUpload").value = "";
+  document.getElementById("fileDescription").value = "";
+  document.getElementById("filesList").innerHTML = "";
+}
+
+async function loadFiles(activity, team){
+  if (!sbClient) {
+    document.getElementById("filesList").innerHTML = '<p style="color:orange;">⚠️ Supabase no configurado.</p>';
+    return;
+  }
+  document.getElementById("filesList").innerHTML = '<div class="loading" style="display:block;"><div class="spinner"></div><p>Cargando...</p></div>';
+  try {
+    const { data, error } = await sbClient.from('archivos').select('*').eq('actividad', activity).eq('equipo', team).order('created_at', { ascending: false });
+    if (error) throw error;
+    displayFiles(data || []);
+    allFiles = data || [];
+  } catch (error) {
+    document.getElementById("filesList").innerHTML = '<p style="color:red;">Error: ' + error.message + '</p>';
+  }
+}
+
+function displayFiles(files){
+  const filesList = document.getElementById("filesList");
+  if(!files || files.length === 0){
+    filesList.innerHTML = '<p style="text-align:center; color:#666;">No hay archivos</p>';
+    return;
+  }
+  let html = '<h4 style="margin-bottom:15px; color:var(--azul-oscuro);">📁 Archivos (' + files.length + '):</h4>';
+  files.forEach(function(file){
+    html += '<div class="file-item"><div class="file-info"><div class="file-name">📄 ' + file.nombre + '</div><div class="file-meta">📅 ' + (file.fecha || 'Sin fecha') + ' | 👤 ' + (file.usuario || 'Usuario');
+    if(file.descripcion) html += '<br>💬 ' + file.descripcion;
+    html += '</div></div><div class="file-actions">';
+    html += '<button class="btn-view" onclick="viewFile(\'' + file.id + '\', \'' + file.ruta_archivo + '\')">👁️ Ver</button>';
+    html += '<button class="btn-edit" onclick="openEditModal(\'' + file.id + '\')">✏️ Editar</button>';
+    html += '<button class="btn-delete" onclick="deleteFile(\'' + file.id + '\', \'' + file.nombre + '\', \'' + file.ruta_archivo + '\')">🗑️ Borrar</button>';
+    html += '</div></div>';
+  });
+  filesList.innerHTML = html;
+}
+
+async function uploadFiles(){
+  // VERIFICACIÓN DE AUTENTICACIÓN
+  if (!currentUser) {
+    alert("⚠️ Debes iniciar sesión para subir archivos");
+    showLogin();
+    return;
+  }
+  
+  if (!sbClient) { alert("⚠️ Supabase no configurado."); return; }
+  const fileInput = document.getElementById("fileUpload");
+  const description = document.getElementById("fileDescription").value;
+  const date = document.getElementById("fileDate").value;
+  if(fileInput.files.length === 0){ alert("⚠️ Seleccione archivo"); return; }
+  document.getElementById("uploadForm").style.display = "none";
+  document.getElementById("uploadLoading").style.display = "block";
+  document.getElementById("uploadBtn").style.display = "none";
+  try {
+    let uploadCount = 0;
+    for(const file of fileInput.files){
+      const timestamp = Date.now();
+      const randomString = Math.random().toString(36).substring(7);
+      const fileExtension = file.name.split('.').pop();
+      
+      // SANITIZAR nombres para Supabase Storage
+      const sanitizedTeam = sanitizePath(currentTeam);
+      const sanitizedActivity = sanitizePath(currentActivity);
+      const sanitizedFileName = sanitizePath(file.name.replace(/\.[^/.]+$/, '')) + '.' + fileExtension;
+      
+      const uniqueFileName = sanitizedTeam + '_' + sanitizedActivity + '_' + timestamp + '_' + randomString + '.' + fileExtension;
+      const filePath = sanitizedTeam + '/' + sanitizedActivity + '/' + uniqueFileName;
+      
+      const { error: uploadError } = await sbClient.storage.from(BUCKET_NAME).upload(filePath, file, { cacheControl: '3600', upsert: false });
+      if (uploadError) throw uploadError;
+      
+      const { error: insertError } = await sbClient.from('archivos').insert([{ 
+        nombre: file.name, 
+        ruta_archivo: filePath, 
+        mime_type: file.type, 
+        descripcion: description, 
+        fecha: date, 
+        actividad: currentActivity, 
+        equipo: currentTeam, 
+        usuario: 'Usuario', 
+        tamano: file.size 
+      }]).select();
+      if (insertError) throw insertError;
+      uploadCount++;
+    }
+    alert("✅ " + uploadCount + " archivo(s) subido(s)");
+    loadStatistics();
+    loadFiles(currentActivity, currentTeam);
+    document.getElementById("uploadForm").style.display = "block";
+    document.getElementById("uploadLoading").style.display = "none";
+    document.getElementById("uploadBtn").style.display = "inline-block";
+    document.getElementById("fileUpload").value = "";
+    document.getElementById("fileDescription").value = "";
+  } catch (error) {
+    alert("❌ Error: " + error.message);
+    document.getElementById("uploadForm").style.display = "block";
+    document.getElementById("uploadLoading").style.display = "none";
+    document.getElementById("uploadBtn").style.display = "inline-block";
+  }
+}
+
+async function viewFile(fileId, filePath){
+  // VERIFICACIÓN DE AUTENTICACIÓN
+  if (!currentUser) {
+    alert("⚠️ Debes iniciar sesión para ver archivos");
+    showLogin();
+    return;
+  }
+  
+  if (!sbClient) { alert("⚠️ Supabase no configurado."); return; }
+  
+  console.log('🔍 Intentando ver archivo:', filePath);
+  
+  try {
+    // Primero intentar con URL pública
+    const { data: publicData } = sbClient.storage.from(BUCKET_NAME).getPublicUrl(filePath);
+    console.log('📋 URL pública obtenida:', publicData?.publicUrl);
+    
+    if(publicData && publicData.publicUrl) {
+      // Verificar si el bucket es realmente público
+      try {
+        const response = await fetch(publicData.publicUrl, { method: 'HEAD' });
+        console.log('📡 Respuesta del servidor:', response.status);
+        
+        if(response.ok) {
+          // El archivo es accesible públicamente
+          console.log('✅ Archivo público, abriendo directamente');
+          window.open(publicData.publicUrl, '_blank');
+          return;
+        }
+      } catch (fetchError) {
+        console.log('⚠️ Error en fetch, el bucket probablemente es privado:', fetchError.message);
+      }
+      
+      // Si llegamos aquí, el bucket es privado o hay problemas de permisos
+      // Intentar con signed URL
+      console.log('🔐 Generando signed URL (bucket privado)...');
+      const { data: signedData, error: signedError } = await sbClient.storage
+        .from(BUCKET_NAME)
+        .createSignedUrl(filePath, 3600); // URL válida por 1 hora
+      
+      if(signedError) {
+        console.error('❌ Error al generar signed URL:', signedError);
+        throw signedError;
+      }
+      
+      if(signedData && signedData.signedUrl) {
+        console.log('✅ Signed URL generada, abriendo archivo');
+        window.open(signedData.signedUrl, '_blank');
+      } else {
+        alert("❌ No se pudo generar URL de acceso.\n\n💡 Posibles causas:\n- El bucket 'evidencias' no existe\n- Faltan políticas de Storage (RLS)\n- El archivo no existe en la ruta especificada");
+      }
+    } else {
+      alert("❌ No se pudo obtener URL del archivo");
+    }
+  } catch (error) { 
+    console.error('❌ Error completo:', error);
+    
+    // Mensaje de error más detallado según el tipo de error
+    let errorMsg = "❌ Error al abrir archivo: " + error.message;
+    
+    if(error.message.includes('Bucket not found')) {
+      errorMsg += "\n\n🔧 SOLUCIÓN:\n1. Ve a Supabase Dashboard → Storage\n2. Crea un bucket llamado 'evidencias'\n3. Configura las políticas de acceso";
+    } else if(error.message.includes('Policy')) {
+      errorMsg += "\n\n🔧 SOLUCIÓN:\n1. Ve a Storage → evidencias → Policies\n2. Agrega una política de SELECT para lectura\n3. Revisa las instrucciones del documento adjunto";
+    } else {
+      errorMsg += "\n\n💡 Revisa:\n- Que el bucket 'evidencias' existe\n- Que tienes políticas de Storage configuradas\n- La consola del navegador para más detalles";
+    }
+    
+    alert(errorMsg); 
+  }
+}
+
+function openEditModal(fileId){
+  currentEditFileId = fileId;
+  const file = allFiles.find(f => f.id === fileId);
+  if(file){
+    document.getElementById("editFileName").value = file.nombre;
+    document.getElementById("editDescription").value = file.descripcion || '';
+    document.getElementById("editDate").value = file.fecha || '';
+    document.getElementById("editModal").style.display = "flex";
+  }
+}
+
+function closeEditModal(){
+  document.getElementById("editModal").style.display = "none";
+  document.getElementById("editFile").value = "";
+  currentEditFileId = null;
+}
+
+async function saveEdit(){
+  // VERIFICACIÓN DE AUTENTICACIÓN
+  if (!currentUser) {
+    alert("⚠️ Debes iniciar sesión para editar archivos");
+    showLogin();
+    return;
+  }
+  
+  if (!sbClient) { alert("⚠️ Supabase no configurado."); return; }
+  const description = document.getElementById("editDescription").value;
+  const date = document.getElementById("editDate").value;
+  const fileInput = document.getElementById("editFile");
+  document.getElementById("editLoading").style.display = "block";
+  try {
+    let updateData = { descripcion: description, fecha: date, updated_at: new Date().toISOString() };
+    if(fileInput.files.length > 0){
+      const file = fileInput.files[0];
+      const oldFile = allFiles.find(f => f.id === currentEditFileId);
+      if(oldFile){
+        await sbClient.storage.from(BUCKET_NAME).remove([oldFile.ruta_archivo]);
+        const timestamp = Date.now();
+        const randomString = Math.random().toString(36).substring(7);
+        const fileExtension = file.name.split('.').pop();
+        
+        // SANITIZAR nombres
+        const sanitizedTeam = sanitizePath(oldFile.equipo);
+        const sanitizedActivity = sanitizePath(oldFile.actividad);
+        
+        const uniqueFileName = sanitizedTeam + '_' + sanitizedActivity + '_' + timestamp + '_' + randomString + '.' + fileExtension;
+        const filePath = sanitizedTeam + '/' + sanitizedActivity + '/' + uniqueFileName;
+        
+        const { error: uploadError } = await sbClient.storage.from(BUCKET_NAME).upload(filePath, file);
+        if (uploadError) throw uploadError;
+        updateData.ruta_archivo = filePath;
+        updateData.nombre = file.name;
+        updateData.mime_type = file.type;
+        updateData.tamano = file.size;
+      }
+    }
+    const { error } = await sbClient.from('archivos').update(updateData).eq('id', currentEditFileId);
+    if (error) throw error;
+    alert("✅ Actualizado");
+    closeEditModal();
+    loadFiles(currentActivity, currentTeam);
+    loadStatistics();
+    document.getElementById("editLoading").style.display = "none";
+  } catch (error) {
+    alert("❌ Error: " + error.message);
+    document.getElementById("editLoading").style.display = "none";
+  }
+}
+
+function updateFile(fileId, data){ console.log('updateFile'); }
+
+async function deleteFile(fileId, fileName, filePath){
+  // VERIFICACIÓN DE AUTENTICACIÓN
+  if (!currentUser) {
+    alert("⚠️ Debes iniciar sesión para eliminar archivos");
+    showLogin();
+    return;
+  }
+  
+  if (!sbClient) { alert("⚠️ Supabase no configurado."); return; }
+  if(confirm("⚠️ ¿Eliminar '" + fileName + "'?")){
+    try {
+      await sbClient.storage.from(BUCKET_NAME).remove([filePath]);
+      const { error } = await sbClient.from('archivos').delete().eq('id', fileId);
+      if (error) throw error;
+      alert("✅ Eliminado");
+      loadFiles(currentActivity, currentTeam);
+      loadStatistics();
+    } catch (error) { alert("❌ Error: " + error.message); }
+  }
+}
+
+async function loadStatistics(){
+  if (!sbClient) {
+    document.getElementById("totalFiles").innerText = "0";
+    document.getElementById("todayFiles").innerText = "0";
+    return;
+  }
+  try {
+    const { count: totalCount } = await sbClient.from('archivos').select('*', { count: 'exact', head: true });
+    const today = new Date().toISOString().split('T')[0];
+    const { count: todayCount } = await sbClient.from('archivos').select('*', { count: 'exact', head: true }).gte('created_at', today + 'T00:00:00').lte('created_at', today + 'T23:59:59');
+    document.getElementById("totalFiles").innerText = totalCount || 0;
+    document.getElementById("todayFiles").innerText = todayCount || 0;
+  } catch (error) { console.error("Error estadísticas:", error); }
+}
+
+function setupSearchFilter(){
+  const searchInput = document.getElementById("searchInput");
+  searchInput.addEventListener('input', function(){
+    const searchTerm = this.value.toLowerCase();
+    document.querySelectorAll('.file-item').forEach(function(item){
+      const fileName = item.querySelector('.file-name').textContent.toLowerCase();
+      const fileMeta = item.querySelector('.file-meta').textContent.toLowerCase();
+      item.style.display = (fileName.includes(searchTerm) || fileMeta.includes(searchTerm)) ? 'flex' : 'none';
+    });
+  });
+}
+</script>
+</div> <!-- Cierre de mainApp -->
+</body>
+</html>
