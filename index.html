@@ -1284,6 +1284,7 @@ function sanitizePath(str) {
 // Variables de sesión
 let currentUser = null;
 let userSession = null;
+let userRole = null; // Rol del usuario: 'administrador' o 'consulta'
 
 // Verificar sesión al cargar la página
 document.addEventListener('DOMContentLoaded', async function() {
@@ -1299,14 +1300,17 @@ async function checkAuth() {
     if (error) throw error;
     
     if (session && session.user) {
-      // Verificar si el usuario está en la lista blanca
-      const isAuthorized = await checkWhitelist(session.user.email);
+      // Verificar si el usuario está en la lista blanca y obtener su rol
+      const userData = await checkWhitelist(session.user.email);
       
-      if (isAuthorized) {
+      if (userData) {
         currentUser = session.user;
         userSession = session;
+        userRole = userData.rol || 'consulta'; // Por defecto 'consulta' si no tiene rol
+        console.log('Usuario autenticado:', currentUser.email, '- Rol:', userRole);
         showApp();
         updateUserInfo();
+        applyRolePermissions(); // Aplicar permisos según el rol
       } else {
         showMessage('error', 'Tu correo no está autorizado para acceder a este sistema.');
         await sbClient.auth.signOut();
@@ -1321,12 +1325,12 @@ async function checkAuth() {
   }
 }
 
-// Verificar si el email está en la lista blanca
+// Verificar si el email está en la lista blanca y obtener su rol
 async function checkWhitelist(email) {
   try {
     const { data, error } = await sbClient
       .from('usuarios_autorizados')
-      .select('email, activo')
+      .select('email, activo, rol')
       .eq('email', email)
       .eq('activo', true)
       .single();
@@ -1334,15 +1338,15 @@ async function checkWhitelist(email) {
     if (error) {
       if (error.code === 'PGRST116') {
         // No se encontró el email en la lista
-        return false;
+        return null;
       }
       throw error;
     }
     
-    return data ? true : false;
+    return data || null;
   } catch (error) {
     console.error('Error verificando lista blanca:', error);
-    return false;
+    return null;
   }
 }
 
@@ -1373,12 +1377,71 @@ function updateUserInfo() {
   if (userInfoDiv) {
     const email = currentUser.email || 'Usuario';
     const nombre = email.split('@')[0].replace(/\./g, ' ');
+    const rolText = userRole === 'administrador' ? '👑 Administrador' : '👁️ Consulta';
     
     userInfoDiv.innerHTML = `
       <h3>👤 ${nombre}</h3>
       <p>${email}</p>
+      <p style="font-size: 12px; opacity: 0.9;">${rolText}</p>
       <button class="btn-logout" onclick="handleLogout()">🚪 Cerrar Sesión</button>
     `;
+  }
+}
+
+// Aplicar permisos según el rol del usuario
+function applyRolePermissions() {
+  console.log('Aplicando permisos para rol:', userRole);
+  
+  if (userRole === 'consulta') {
+    // Usuario de SOLO CONSULTA - Ocultar botones de acción
+    
+    // Ocultar botón de "Subir Archivo"
+    const uploadBtn = document.getElementById('uploadBtn');
+    if (uploadBtn) {
+      uploadBtn.style.display = 'none';
+    }
+    
+    // Ocultar todos los botones de Editar
+    const editButtons = document.querySelectorAll('.btn-edit');
+    editButtons.forEach(btn => {
+      btn.style.display = 'none';
+    });
+    
+    // Ocultar todos los botones de Eliminar
+    const deleteButtons = document.querySelectorAll('.btn-delete');
+    deleteButtons.forEach(btn => {
+      btn.style.display = 'none';
+    });
+    
+    // Agregar mensaje informativo
+    const container = document.querySelector('.container');
+    if (container && !document.getElementById('role-notice')) {
+      const notice = document.createElement('div');
+      notice.id = 'role-notice';
+      notice.style.cssText = `
+        background: #fff3cd;
+        border: 2px solid #ffc107;
+        border-radius: 10px;
+        padding: 15px 20px;
+        margin-bottom: 20px;
+        color: #856404;
+        font-size: 14px;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      `;
+      notice.innerHTML = `
+        <span style="font-size: 20px;">ℹ️</span>
+        <span>Tienes acceso de <strong>solo consulta</strong>. Puedes ver los archivos pero no modificarlos.</span>
+      `;
+      container.insertBefore(notice, container.firstChild);
+    }
+    
+    console.log('✓ Permisos de CONSULTA aplicados: Solo lectura');
+  } else {
+    // Usuario ADMINISTRADOR - Mostrar todos los botones
+    console.log('✓ Permisos de ADMINISTRADOR aplicados: Acceso completo');
   }
 }
 
@@ -1392,10 +1455,10 @@ async function handleLogin(event) {
   showLoading(true);
   
   try {
-    // Verificar primero si el email está en la lista blanca
-    const isAuthorized = await checkWhitelist(email);
+    // Verificar primero si el email está en la lista blanca y obtener rol
+    const userData = await checkWhitelist(email);
     
-    if (!isAuthorized) {
+    if (!userData) {
       showMessage('error', '❌ Tu correo no está autorizado para acceder a este sistema. Contacta al administrador.');
       showLoading(false);
       return;
@@ -1412,11 +1475,13 @@ async function handleLogin(event) {
     if (data.user) {
       currentUser = data.user;
       userSession = data.session;
+      userRole = userData.rol || 'consulta'; // Guardar el rol
       showMessage('success', '✅ Inicio de sesión exitoso. Bienvenido!');
       
       setTimeout(() => {
         showApp();
         updateUserInfo();
+        applyRolePermissions(); // Aplicar permisos según el rol
       }, 1000);
     }
   } catch (error) {
@@ -1451,10 +1516,10 @@ async function handleRegister(event) {
   showLoading(true);
   
   try {
-    // Verificar primero si el email está en la lista blanca
-    const isAuthorized = await checkWhitelist(email);
+    // Verificar primero si el email está en la lista blanca y obtener rol
+    const userData = await checkWhitelist(email);
     
-    if (!isAuthorized) {
+    if (!userData) {
       showMessage('error', '❌ Tu correo no está autorizado. Solo empleados de la Subsecretaría pueden registrarse. Contacta al administrador.');
       showLoading(false);
       return;
@@ -1474,11 +1539,13 @@ async function handleRegister(event) {
         // Login automático exitoso
         currentUser = data.user;
         userSession = data.session;
+        userRole = userData.rol || 'consulta'; // Guardar el rol
         showMessage('success', '✅ Registro exitoso! Bienvenido.');
         
         setTimeout(() => {
           showApp();
           updateUserInfo();
+          applyRolePermissions(); // Aplicar permisos según el rol
         }, 1500);
       } else {
         // Requiere confirmación de email
@@ -1550,6 +1617,7 @@ async function handleLogout() {
     
     currentUser = null;
     userSession = null;
+    userRole = null; // Resetear el rol
     
     showMessage('info', '👋 Sesión cerrada correctamente');
     
@@ -1715,8 +1783,13 @@ function displayFiles(files){
     if(file.descripcion) html += '<br>💬 ' + file.descripcion;
     html += '</div></div><div class="file-actions">';
     html += '<button class="btn-view" onclick="viewFile(\'' + file.id + '\', \'' + file.ruta_archivo + '\')">👁️ Ver</button>';
-    html += '<button class="btn-edit" onclick="openEditModal(\'' + file.id + '\')">✏️ Editar</button>';
-    html += '<button class="btn-delete" onclick="deleteFile(\'' + file.id + '\', \'' + file.nombre + '\', \'' + file.ruta_archivo + '\')">🗑️ Borrar</button>';
+    
+    // Solo mostrar botones de editar y eliminar si el usuario es administrador
+    if (userRole === 'administrador') {
+      html += '<button class="btn-edit" onclick="openEditModal(\'' + file.id + '\')">✏️ Editar</button>';
+      html += '<button class="btn-delete" onclick="deleteFile(\'' + file.id + '\', \'' + file.nombre + '\', \'' + file.ruta_archivo + '\')">🗑️ Borrar</button>';
+    }
+    
     html += '</div></div>';
   });
   filesList.innerHTML = html;
@@ -1727,6 +1800,12 @@ async function uploadFiles(){
   if (!currentUser) {
     alert("⚠️ Debes iniciar sesión para subir archivos");
     showLogin();
+    return;
+  }
+  
+  // VERIFICACIÓN DE ROL - Solo administradores pueden subir
+  if (userRole === 'consulta') {
+    alert("⚠️ No tienes permisos para subir archivos. Tu cuenta es de solo consulta.");
     return;
   }
   
@@ -1883,6 +1962,13 @@ async function saveEdit(){
     return;
   }
   
+  // VERIFICACIÓN DE ROL - Solo administradores pueden editar
+  if (userRole === 'consulta') {
+    alert("⚠️ No tienes permisos para editar archivos. Tu cuenta es de solo consulta.");
+    closeEditModal();
+    return;
+  }
+  
   if (!sbClient) { alert("⚠️ Supabase no configurado."); return; }
   const description = document.getElementById("editDescription").value;
   const date = document.getElementById("editDate").value;
@@ -1934,6 +2020,12 @@ async function deleteFile(fileId, fileName, filePath){
   if (!currentUser) {
     alert("⚠️ Debes iniciar sesión para eliminar archivos");
     showLogin();
+    return;
+  }
+  
+  // VERIFICACIÓN DE ROL - Solo administradores pueden eliminar
+  if (userRole === 'consulta') {
+    alert("⚠️ No tienes permisos para eliminar archivos. Tu cuenta es de solo consulta.");
     return;
   }
   
