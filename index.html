@@ -285,6 +285,41 @@ margin-left: 15px;
 .collapsible-content.active{
 display: block;
 }
+/* Estilos para collapsibles anidados (proyectos específicos) */
+.sub-collapsible{
+cursor: pointer;
+background: #e8f4f8;
+padding: 10px 12px;
+border-radius: 8px;
+font-weight: 500;
+color: var(--azul-oscuro);
+margin-bottom: 8px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+font-size: 14px;
+border-left: 3px solid var(--azul-medio);
+}
+.sub-collapsible::after{
+content:'+';
+font-size: 16px;
+transition: transform 0.2s ease;
+color: var(--azul-medio);
+}
+.sub-collapsible.active::after{
+content:'−';
+}
+.sub-collapsible:hover{
+background: #d0e8ff;
+}
+.sub-collapsible-content{
+display: none;
+margin-top: 8px;
+margin-left: 20px;
+}
+.sub-collapsible-content.active{
+display: block;
+}
 .sub-activity{
 padding: 8px 12px;
 margin: 6px 0;
@@ -1011,7 +1046,6 @@ justify-content: flex-start;
           <div class="sub-activity" onclick="openUploadModal('Aeropuerto de Buenaventura', 'Equipo 1')">Aeropuerto de Buenaventura</div>
           <div class="sub-activity" onclick="openUploadModal('Aeropuerto de Cartago', 'Equipo 1')">Aeropuerto de Cartago</div>
           <div class="sub-activity" onclick="openUploadModal('Aeródromo de Juanchaco', 'Equipo 1')">Aeródromo de Juanchaco</div>
-          <div class="add-item" onclick="addItem('aeroportuario','Nuevo Aeropuerto')">+ Agregar nuevo aeropuerto</div>
         </div>
       </div>
       <div class="section">
@@ -1022,7 +1056,6 @@ justify-content: flex-start;
           <div class="sub-activity" onclick="openUploadModal('Tren de Cercanías del Valle', 'Equipo 1')">Tren de Cercanías del Valle</div>
           <div class="sub-activity" onclick="openUploadModal('Tren del Pacífico', 'Equipo 1')">Tren del Pacífico</div>
           <div class="sub-activity" onclick="openUploadModal('Tren Turístico', 'Equipo 1')">Tren Turístico</div>
-          <div class="add-item" onclick="addItem('ferreo','Nuevo Tren')">+ Agregar nuevo tren</div>
         </div>
       </div>
       <div class="section">
@@ -1031,7 +1064,6 @@ justify-content: flex-start;
         </div>
         <div id="fluvial" class="collapsible-content">
           <div class="sub-activity" onclick="openUploadModal('Barcaza Caramanta', 'Equipo 1')">Barcaza Caramanta</div>
-          <div class="add-item" onclick="addItem('fluvial','Nuevo componente fluvial')">+ Agregar nuevo componente</div>
         </div>
       </div>
       <div class="section">
@@ -1045,7 +1077,6 @@ justify-content: flex-start;
           <div class="sub-activity" onclick="openUploadModal('Marina', 'Equipo 1')">Marina</div>
           <div class="sub-activity" onclick="openUploadModal('Muelles de Cabotaje', 'Equipo 1')">Muelles de Cabotaje</div>
           <div class="sub-activity" onclick="openUploadModal('Profundización Canal de Acceso', 'Equipo 1')">Profundización Canal de Acceso</div>
-          <div class="add-item" onclick="addItem('maritimo','Nuevo componente marítimo')">+ Agregar nuevo componente</div>
         </div>
       </div>
     </div>
@@ -1064,19 +1095,16 @@ justify-content: flex-start;
         <div class="section-title">Gestión de Información Vial</div>
         <div class="sub-activity" onclick="openUploadModal('Inventario vial', 'Equipo 2')">Inventario vial</div>
         <div class="sub-activity" onclick="openUploadModal('Sistema de información geográfica', 'Equipo 2')">Sistema de información geográfica</div>
-        <div class="add-item" onclick="addItem('infoVial','Nuevo ítem')">+ Agregar nuevo ítem</div>
       </div>
       <div class="section">
         <div class="section-title">Gestión de Permisos</div>
         <div class="sub-activity" onclick="openUploadModal('Permiso ocupación del derecho de vía', 'Equipo 2')">Permiso ocupación del derecho de vía</div>
         <div class="sub-activity" onclick="openUploadModal('Permiso eventos deportivos', 'Equipo 2')">Permiso eventos deportivos</div>
-        <div class="add-item" onclick="addItem('permisos','Nuevo permiso')">+ Agregar nuevo permiso</div>
       </div>
       <div class="section">
         <div class="section-title">Gestión de Accidentalidad</div>
         <div class="sub-activity" onclick="openUploadModal('Reportes periódicos', 'Equipo 2')">Reportes periódicos</div>
         <div class="sub-activity" onclick="openUploadModal('Visor Geográfico Accidentalidad', 'Equipo 2')">Visor Geográfico Accidentalidad</div>
-        <div class="add-item" onclick="addItem('accidentalidad','Nuevo reporte')">+ Agregar nuevo reporte</div>
       </div>
       <div class="section">
         <div class="collapsible" onclick="toggleCollapse('concesiones')">
@@ -1088,7 +1116,6 @@ justify-content: flex-start;
           <div class="sub-activity" onclick="openUploadModal('Concesión Doble Calzada Buga-Tuluá-La Paila-La Victoria', 'Equipo 2')">Concesión Doble Calzada Buga-Tuluá-La Paila-La Victoria</div>
           <div class="sub-activity" onclick="openUploadModal('Concesión Mulalo - Loboguerrero', 'Equipo 2')">Concesión Mulalo - Loboguerrero</div>
           <div class="sub-activity" onclick="openUploadModal('Programa Vías del Samán', 'Equipo 2')">Programa Vías del Samán</div>
-          <div class="add-item" onclick="addItem('concesiones','Nueva concesión')">+ Agregar nueva concesión</div>
         </div>
       </div>
     </div>
@@ -1107,27 +1134,23 @@ justify-content: flex-start;
         <div class="section-title">Mantenimiento periódico</div>
         <div class="sub-activity" onclick="openUploadModal('Programación', 'Equipo 3')">Programación</div>
         <div class="sub-activity" onclick="openUploadModal('Informe de avance', 'Equipo 3')">Informe de avance</div>
-        <div class="add-item" onclick="addItem('mantenimientoPeriodico','Nuevo ítem')">+ Agregar nuevo ítem</div>
       </div>
       <div class="section">
         <div class="section-title">Mantenimiento rutinario</div>
         <div class="sub-activity" onclick="openUploadModal('Programación', 'Equipo 3')">Programación</div>
         <div class="sub-activity" onclick="openUploadModal('Informe de avance', 'Equipo 3')">Informe de avance</div>
-        <div class="add-item" onclick="addItem('mantenimientoRutinario','Nuevo ítem')">+ Agregar nuevo ítem</div>
       </div>
       <div class="section">
         <div class="section-title">Atención de emergencias</div>
         <div class="sub-activity" onclick="openUploadModal('Inventario emergencias', 'Equipo 3')">Inventario emergencias</div>
         <div class="sub-activity" onclick="openUploadModal('Emergencias atendidas', 'Equipo 3')">Emergencias atendidas</div>
         <div class="sub-activity" onclick="openUploadModal('Emergencias por atender', 'Equipo 3')">Emergencias por atender</div>
-        <div class="add-item" onclick="addItem('atencionEmergencias','Nuevo ítem')">+ Agregar nuevo ítem</div>
       </div>
       <div class="section">
         <div class="section-title">Maquinaria Amarilla</div>
         <div class="sub-activity" onclick="openUploadModal('Informe semanal', 'Equipo 3')">Informe semanal</div>
         <div class="sub-activity" onclick="openUploadModal('Informe kilómetros mantenimiento', 'Equipo 3')">Informe kilómetros mantenimiento</div>
         <div class="sub-activity" onclick="openUploadModal('Inventario maquinaria', 'Equipo 3')">Inventario maquinaria</div>
-        <div class="add-item" onclick="addItem('maquinariaAmarilla','Nuevo ítem')">+ Agregar nuevo ítem</div>
       </div>
     </div>
   </div>
@@ -1141,28 +1164,122 @@ justify-content: flex-start;
       <p class="team-subtitle">Control y seguimiento integral de proyectos</p>
     </div>
     <div class="team-content">
+      <!-- OBRA -->
       <div class="section">
         <div class="collapsible" onclick="toggleCollapse('obra')">
           Obra
         </div>
         <div id="obra" class="collapsible-content">
-          <div class="sub-activity" onclick="openUploadModal('Obra - Información General', 'Equipo 4')">Información General</div>
-          <div class="sub-activity" onclick="openUploadModal('Obra - Información Legal', 'Equipo 4')">Información Legal</div>
-          <div class="sub-activity" onclick="openUploadModal('Obra - Información Financiera', 'Equipo 4')">Información Financiera</div>
-          <div class="sub-activity" onclick="openUploadModal('Obra - Información Técnica', 'Equipo 4')">Información Técnica</div>
+          <!-- SOCAVÓN -->
+          <div class="sub-collapsible" onclick="toggleCollapse('obra-socavon')">
+            SOCAVÓN
+          </div>
+          <div id="obra-socavon" class="sub-collapsible-content">
+            <div class="sub-activity" onclick="openUploadModal('Obra SOCAVÓN - Información General', 'Equipo 4')">Información General</div>
+            <div class="sub-activity" onclick="openUploadModal('Obra SOCAVÓN - Información Legal', 'Equipo 4')">Información Legal</div>
+            <div class="sub-activity" onclick="openUploadModal('Obra SOCAVÓN - Información Financiera', 'Equipo 4')">Información Financiera</div>
+            <div class="sub-activity" onclick="openUploadModal('Obra SOCAVÓN - Información Técnica', 'Equipo 4')">Información Técnica</div>
+          </div>
+          
+          <!-- VALLEJUELOS -->
+          <div class="sub-collapsible" onclick="toggleCollapse('obra-vallejuelos')">
+            VALLEJUELOS
+          </div>
+          <div id="obra-vallejuelos" class="sub-collapsible-content">
+            <div class="sub-activity" onclick="openUploadModal('Obra VALLEJUELOS - Información General', 'Equipo 4')">Información General</div>
+            <div class="sub-activity" onclick="openUploadModal('Obra VALLEJUELOS - Información Legal', 'Equipo 4')">Información Legal</div>
+            <div class="sub-activity" onclick="openUploadModal('Obra VALLEJUELOS - Información Financiera', 'Equipo 4')">Información Financiera</div>
+            <div class="sub-activity" onclick="openUploadModal('Obra VALLEJUELOS - Información Técnica', 'Equipo 4')">Información Técnica</div>
+          </div>
+          
+          <!-- MICROREGIONES -->
+          <div class="sub-collapsible" onclick="toggleCollapse('obra-microregiones')">
+            MICROREGIONES
+          </div>
+          <div id="obra-microregiones" class="sub-collapsible-content">
+            <div class="sub-activity" onclick="openUploadModal('Obra MICROREGIONES - Información General', 'Equipo 4')">Información General</div>
+            <div class="sub-activity" onclick="openUploadModal('Obra MICROREGIONES - Información Legal', 'Equipo 4')">Información Legal</div>
+            <div class="sub-activity" onclick="openUploadModal('Obra MICROREGIONES - Información Financiera', 'Equipo 4')">Información Financiera</div>
+            <div class="sub-activity" onclick="openUploadModal('Obra MICROREGIONES - Información Técnica', 'Equipo 4')">Información Técnica</div>
+          </div>
+          
+          <!-- CAÑAS GORDAS -->
+          <div class="sub-collapsible" onclick="toggleCollapse('obra-canasgordas')">
+            CAÑAS GORDAS
+          </div>
+          <div id="obra-canasgordas" class="sub-collapsible-content">
+            <div class="sub-activity" onclick="openUploadModal('Obra CAÑAS GORDAS - Información General', 'Equipo 4')">Información General</div>
+            <div class="sub-activity" onclick="openUploadModal('Obra CAÑAS GORDAS - Información Legal', 'Equipo 4')">Información Legal</div>
+            <div class="sub-activity" onclick="openUploadModal('Obra CAÑAS GORDAS - Información Financiera', 'Equipo 4')">Información Financiera</div>
+            <div class="sub-activity" onclick="openUploadModal('Obra CAÑAS GORDAS - Información Técnica', 'Equipo 4')">Información Técnica</div>
+          </div>
+          
+          <!-- PS APOYO A LA GESTION CAÑASGORDAS -->
+          <div class="sub-collapsible" onclick="toggleCollapse('obra-ps-apoyo')">
+            PS APOYO A LA GESTION CAÑASGORDAS
+          </div>
+          <div id="obra-ps-apoyo" class="sub-collapsible-content">
+            <div class="sub-activity" onclick="openUploadModal('Obra PS APOYO A LA GESTION CAÑASGORDAS - Información General', 'Equipo 4')">Información General</div>
+            <div class="sub-activity" onclick="openUploadModal('Obra PS APOYO A LA GESTION CAÑASGORDAS - Información Legal', 'Equipo 4')">Información Legal</div>
+            <div class="sub-activity" onclick="openUploadModal('Obra PS APOYO A LA GESTION CAÑASGORDAS - Información Financiera', 'Equipo 4')">Información Financiera</div>
+            <div class="sub-activity" onclick="openUploadModal('Obra PS APOYO A LA GESTION CAÑASGORDAS - Información Técnica', 'Equipo 4')">Información Técnica</div>
+          </div>
         </div>
       </div>
+      
+      <!-- INTERVENTORÍA -->
       <div class="section">
         <div class="collapsible" onclick="toggleCollapse('interventoria')">
           Interventoría
         </div>
         <div id="interventoria" class="collapsible-content">
-          <div class="sub-activity" onclick="openUploadModal('Interventoría - Información General', 'Equipo 4')">Información General</div>
-          <div class="sub-activity" onclick="openUploadModal('Interventoría - Información Legal', 'Equipo 4')">Información Legal</div>
-          <div class="sub-activity" onclick="openUploadModal('Interventoría - Información Financiera', 'Equipo 4')">Información Financiera</div>
-          <div class="sub-activity" onclick="openUploadModal('Interventoría - Información Técnica', 'Equipo 4')">Información Técnica</div>
+          <!-- SOCAVÓN -->
+          <div class="sub-collapsible" onclick="toggleCollapse('interventoria-socavon')">
+            SOCAVÓN
+          </div>
+          <div id="interventoria-socavon" class="sub-collapsible-content">
+            <div class="sub-activity" onclick="openUploadModal('Interventoría SOCAVÓN - Información General', 'Equipo 4')">Información General</div>
+            <div class="sub-activity" onclick="openUploadModal('Interventoría SOCAVÓN - Información Legal', 'Equipo 4')">Información Legal</div>
+            <div class="sub-activity" onclick="openUploadModal('Interventoría SOCAVÓN - Información Financiera', 'Equipo 4')">Información Financiera</div>
+            <div class="sub-activity" onclick="openUploadModal('Interventoría SOCAVÓN - Información Técnica', 'Equipo 4')">Información Técnica</div>
+          </div>
+          
+          <!-- VALLEJUELOS -->
+          <div class="sub-collapsible" onclick="toggleCollapse('interventoria-vallejuelos')">
+            VALLEJUELOS
+          </div>
+          <div id="interventoria-vallejuelos" class="sub-collapsible-content">
+            <div class="sub-activity" onclick="openUploadModal('Interventoría VALLEJUELOS - Información General', 'Equipo 4')">Información General</div>
+            <div class="sub-activity" onclick="openUploadModal('Interventoría VALLEJUELOS - Información Legal', 'Equipo 4')">Información Legal</div>
+            <div class="sub-activity" onclick="openUploadModal('Interventoría VALLEJUELOS - Información Financiera', 'Equipo 4')">Información Financiera</div>
+            <div class="sub-activity" onclick="openUploadModal('Interventoría VALLEJUELOS - Información Técnica', 'Equipo 4')">Información Técnica</div>
+          </div>
+          
+          <!-- MICROREGIONES -->
+          <div class="sub-collapsible" onclick="toggleCollapse('interventoria-microregiones')">
+            MICROREGIONES
+          </div>
+          <div id="interventoria-microregiones" class="sub-collapsible-content">
+            <div class="sub-activity" onclick="openUploadModal('Interventoría MICROREGIONES - Información General', 'Equipo 4')">Información General</div>
+            <div class="sub-activity" onclick="openUploadModal('Interventoría MICROREGIONES - Información Legal', 'Equipo 4')">Información Legal</div>
+            <div class="sub-activity" onclick="openUploadModal('Interventoría MICROREGIONES - Información Financiera', 'Equipo 4')">Información Financiera</div>
+            <div class="sub-activity" onclick="openUploadModal('Interventoría MICROREGIONES - Información Técnica', 'Equipo 4')">Información Técnica</div>
+          </div>
+          
+          <!-- CAÑAS GORDAS -->
+          <div class="sub-collapsible" onclick="toggleCollapse('interventoria-canasgordas')">
+            CAÑAS GORDAS
+          </div>
+          <div id="interventoria-canasgordas" class="sub-collapsible-content">
+            <div class="sub-activity" onclick="openUploadModal('Interventoría CAÑAS GORDAS - Información General', 'Equipo 4')">Información General</div>
+            <div class="sub-activity" onclick="openUploadModal('Interventoría CAÑAS GORDAS - Información Legal', 'Equipo 4')">Información Legal</div>
+            <div class="sub-activity" onclick="openUploadModal('Interventoría CAÑAS GORDAS - Información Financiera', 'Equipo 4')">Información Financiera</div>
+            <div class="sub-activity" onclick="openUploadModal('Interventoría CAÑAS GORDAS - Información Técnica', 'Equipo 4')">Información Técnica</div>
+          </div>
         </div>
       </div>
+      
+      <!-- GERENCIA (sin cambios) -->
       <div class="section">
         <div class="collapsible" onclick="toggleCollapse('gerencia')">
           Gerencia
@@ -1171,14 +1288,188 @@ justify-content: flex-start;
           <div class="sub-activity" onclick="openUploadModal('Gerencia - Información General', 'Equipo 4')">Información General</div>
         </div>
       </div>
+      
+      <!-- CONVENIO -->
       <div class="section">
         <div class="collapsible" onclick="toggleCollapse('convenio')">
           Convenio
         </div>
         <div id="convenio" class="collapsible-content">
-          <div class="sub-activity" onclick="openUploadModal('Convenio - Información Legal', 'Equipo 4')">Información Legal</div>
-          <div class="sub-activity" onclick="openUploadModal('Convenio - Información Financiera', 'Equipo 4')">Información Financiera</div>
-          <div class="sub-activity" onclick="openUploadModal('Convenio - Información Técnica', 'Equipo 4')">Información Técnica</div>
+          <!-- EMBARCADERO TURÍSTICO DE BUENAVENTURA -->
+          <div class="sub-collapsible" onclick="toggleCollapse('convenio-embarcadero')">
+            EMBARCADERO TURÍSTICO DE BUENAVENTURA
+          </div>
+          <div id="convenio-embarcadero" class="sub-collapsible-content">
+            <div class="sub-activity" onclick="openUploadModal('Convenio EMBARCADERO TURÍSTICO DE BUENAVENTURA - Información General', 'Equipo 4')">Información General</div>
+            <div class="sub-activity" onclick="openUploadModal('Convenio EMBARCADERO TURÍSTICO DE BUENAVENTURA - Información Legal', 'Equipo 4')">Información Legal</div>
+            <div class="sub-activity" onclick="openUploadModal('Convenio EMBARCADERO TURÍSTICO DE BUENAVENTURA - Información Financiera', 'Equipo 4')">Información Financiera</div>
+            <div class="sub-activity" onclick="openUploadModal('Convenio EMBARCADERO TURÍSTICO DE BUENAVENTURA - Información Técnica', 'Equipo 4')">Información Técnica</div>
+          </div>
+          
+          <!-- ACIVA 2025 -->
+          <div class="sub-collapsible" onclick="toggleCollapse('convenio-aciva')">
+            ACIVA 2025
+          </div>
+          <div id="convenio-aciva" class="sub-collapsible-content">
+            <div class="sub-activity" onclick="openUploadModal('Convenio ACIVA 2025 - Información General', 'Equipo 4')">Información General</div>
+            <div class="sub-activity" onclick="openUploadModal('Convenio ACIVA 2025 - Información Legal', 'Equipo 4')">Información Legal</div>
+            <div class="sub-activity" onclick="openUploadModal('Convenio ACIVA 2025 - Información Financiera', 'Equipo 4')">Información Financiera</div>
+            <div class="sub-activity" onclick="openUploadModal('Convenio ACIVA 2025 - Información Técnica', 'Equipo 4')">Información Técnica</div>
+          </div>
+          
+          <!-- ORIVAC 2025 -->
+          <div class="sub-collapsible" onclick="toggleCollapse('convenio-orivac')">
+            ORIVAC 2025
+          </div>
+          <div id="convenio-orivac" class="sub-collapsible-content">
+            <div class="sub-activity" onclick="openUploadModal('Convenio ORIVAC 2025 - Información General', 'Equipo 4')">Información General</div>
+            <div class="sub-activity" onclick="openUploadModal('Convenio ORIVAC 2025 - Información Legal', 'Equipo 4')">Información Legal</div>
+            <div class="sub-activity" onclick="openUploadModal('Convenio ORIVAC 2025 - Información Financiera', 'Equipo 4')">Información Financiera</div>
+            <div class="sub-activity" onclick="openUploadModal('Convenio ORIVAC 2025 - Información Técnica', 'Equipo 4')">Información Técnica</div>
+          </div>
+          
+          <!-- KOWONDEW 2025 -->
+          <div class="sub-collapsible" onclick="toggleCollapse('convenio-kowondew')">
+            KOWONDEW 2025
+          </div>
+          <div id="convenio-kowondew" class="sub-collapsible-content">
+            <div class="sub-activity" onclick="openUploadModal('Convenio KOWONDEW 2025 - Información General', 'Equipo 4')">Información General</div>
+            <div class="sub-activity" onclick="openUploadModal('Convenio KOWONDEW 2025 - Información Legal', 'Equipo 4')">Información Legal</div>
+            <div class="sub-activity" onclick="openUploadModal('Convenio KOWONDEW 2025 - Información Financiera', 'Equipo 4')">Información Financiera</div>
+            <div class="sub-activity" onclick="openUploadModal('Convenio KOWONDEW 2025 - Información Técnica', 'Equipo 4')">Información Técnica</div>
+          </div>
+          
+          <!-- NASAWE'S DXI'J 2025 -->
+          <div class="sub-collapsible" onclick="toggleCollapse('convenio-nasawes')">
+            NASAWE'S DXI'J 2025
+          </div>
+          <div id="convenio-nasawes" class="sub-collapsible-content">
+            <div class="sub-activity" onclick="openUploadModal('Convenio NASAWE\'S DXI\'J 2025 - Información General', 'Equipo 4')">Información General</div>
+            <div class="sub-activity" onclick="openUploadModal('Convenio NASAWE\'S DXI\'J 2025 - Información Legal', 'Equipo 4')">Información Legal</div>
+            <div class="sub-activity" onclick="openUploadModal('Convenio NASAWE\'S DXI\'J 2025 - Información Financiera', 'Equipo 4')">Información Financiera</div>
+            <div class="sub-activity" onclick="openUploadModal('Convenio NASAWE\'S DXI\'J 2025 - Información Técnica', 'Equipo 4')">Información Técnica</div>
+          </div>
+          
+          <!-- CAFETEROS 2025 -->
+          <div class="sub-collapsible" onclick="toggleCollapse('convenio-cafeteros')">
+            CAFETEROS 2025
+          </div>
+          <div id="convenio-cafeteros" class="sub-collapsible-content">
+            <div class="sub-activity" onclick="openUploadModal('Convenio CAFETEROS 2025 - Información General', 'Equipo 4')">Información General</div>
+            <div class="sub-activity" onclick="openUploadModal('Convenio CAFETEROS 2025 - Información Legal', 'Equipo 4')">Información Legal</div>
+            <div class="sub-activity" onclick="openUploadModal('Convenio CAFETEROS 2025 - Información Financiera', 'Equipo 4')">Información Financiera</div>
+            <div class="sub-activity" onclick="openUploadModal('Convenio CAFETEROS 2025 - Información Técnica', 'Equipo 4')">Información Técnica</div>
+          </div>
+          
+          <!-- CINTA HUELLA 8451 -->
+          <div class="sub-collapsible" onclick="toggleCollapse('convenio-cintahuella')">
+            CINTA HUELLA 8451
+          </div>
+          <div id="convenio-cintahuella" class="sub-collapsible-content">
+            <div class="sub-activity" onclick="openUploadModal('Convenio CINTA HUELLA 8451 - Información General', 'Equipo 4')">Información General</div>
+            <div class="sub-activity" onclick="openUploadModal('Convenio CINTA HUELLA 8451 - Información Legal', 'Equipo 4')">Información Legal</div>
+            <div class="sub-activity" onclick="openUploadModal('Convenio CINTA HUELLA 8451 - Información Financiera', 'Equipo 4')">Información Financiera</div>
+            <div class="sub-activity" onclick="openUploadModal('Convenio CINTA HUELLA 8451 - Información Técnica', 'Equipo 4')">Información Técnica</div>
+          </div>
+          
+          <!-- CALI-CRUCERO CANDELARIA -->
+          <div class="sub-collapsible" onclick="toggleCollapse('convenio-cali-crucero')">
+            CALI-CRUCERO CANDELARIA
+          </div>
+          <div id="convenio-cali-crucero" class="sub-collapsible-content">
+            <div class="sub-activity" onclick="openUploadModal('Convenio CALI-CRUCERO CANDELARIA - Información General', 'Equipo 4')">Información General</div>
+            <div class="sub-activity" onclick="openUploadModal('Convenio CALI-CRUCERO CANDELARIA - Información Legal', 'Equipo 4')">Información Legal</div>
+            <div class="sub-activity" onclick="openUploadModal('Convenio CALI-CRUCERO CANDELARIA - Información Financiera', 'Equipo 4')">Información Financiera</div>
+            <div class="sub-activity" onclick="openUploadModal('Convenio CALI-CRUCERO CANDELARIA - Información Técnica', 'Equipo 4')">Información Técnica</div>
+          </div>
+          
+          <!-- PUENTE JUANCHITO -->
+          <div class="sub-collapsible" onclick="toggleCollapse('convenio-juanchito')">
+            PUENTE JUANCHITO
+          </div>
+          <div id="convenio-juanchito" class="sub-collapsible-content">
+            <div class="sub-activity" onclick="openUploadModal('Convenio PUENTE JUANCHITO - Información General', 'Equipo 4')">Información General</div>
+            <div class="sub-activity" onclick="openUploadModal('Convenio PUENTE JUANCHITO - Información Legal', 'Equipo 4')">Información Legal</div>
+            <div class="sub-activity" onclick="openUploadModal('Convenio PUENTE JUANCHITO - Información Financiera', 'Equipo 4')">Información Financiera</div>
+            <div class="sub-activity" onclick="openUploadModal('Convenio PUENTE JUANCHITO - Información Técnica', 'Equipo 4')">Información Técnica</div>
+          </div>
+          
+          <!-- PUENTE BARRAGAN-LA CRISTALINA -->
+          <div class="sub-collapsible" onclick="toggleCollapse('convenio-barragan-cristalina')">
+            PUENTE BARRAGAN-LA CRISTALINA
+          </div>
+          <div id="convenio-barragan-cristalina" class="sub-collapsible-content">
+            <div class="sub-activity" onclick="openUploadModal('Convenio PUENTE BARRAGAN-LA CRISTALINA - Información General', 'Equipo 4')">Información General</div>
+            <div class="sub-activity" onclick="openUploadModal('Convenio PUENTE BARRAGAN-LA CRISTALINA - Información Legal', 'Equipo 4')">Información Legal</div>
+            <div class="sub-activity" onclick="openUploadModal('Convenio PUENTE BARRAGAN-LA CRISTALINA - Información Financiera', 'Equipo 4')">Información Financiera</div>
+            <div class="sub-activity" onclick="openUploadModal('Convenio PUENTE BARRAGAN-LA CRISTALINA - Información Técnica', 'Equipo 4')">Información Técnica</div>
+          </div>
+          
+          <!-- ANSERMANUEVO -->
+          <div class="sub-collapsible" onclick="toggleCollapse('convenio-ansermanuevo')">
+            ANSERMANUEVO
+          </div>
+          <div id="convenio-ansermanuevo" class="sub-collapsible-content">
+            <div class="sub-activity" onclick="openUploadModal('Convenio ANSERMANUEVO - Información General', 'Equipo 4')">Información General</div>
+            <div class="sub-activity" onclick="openUploadModal('Convenio ANSERMANUEVO - Información Legal', 'Equipo 4')">Información Legal</div>
+            <div class="sub-activity" onclick="openUploadModal('Convenio ANSERMANUEVO - Información Financiera', 'Equipo 4')">Información Financiera</div>
+            <div class="sub-activity" onclick="openUploadModal('Convenio ANSERMANUEVO - Información Técnica', 'Equipo 4')">Información Técnica</div>
+          </div>
+          
+          <!-- PAILON -->
+          <div class="sub-collapsible" onclick="toggleCollapse('convenio-pailon')">
+            PAILON
+          </div>
+          <div id="convenio-pailon" class="sub-collapsible-content">
+            <div class="sub-activity" onclick="openUploadModal('Convenio PAILON - Información General', 'Equipo 4')">Información General</div>
+            <div class="sub-activity" onclick="openUploadModal('Convenio PAILON - Información Legal', 'Equipo 4')">Información Legal</div>
+            <div class="sub-activity" onclick="openUploadModal('Convenio PAILON - Información Financiera', 'Equipo 4')">Información Financiera</div>
+            <div class="sub-activity" onclick="openUploadModal('Convenio PAILON - Información Técnica', 'Equipo 4')">Información Técnica</div>
+          </div>
+          
+          <!-- BARRAGAN -->
+          <div class="sub-collapsible" onclick="toggleCollapse('convenio-barragan')">
+            BARRAGAN
+          </div>
+          <div id="convenio-barragan" class="sub-collapsible-content">
+            <div class="sub-activity" onclick="openUploadModal('Convenio BARRAGAN - Información General', 'Equipo 4')">Información General</div>
+            <div class="sub-activity" onclick="openUploadModal('Convenio BARRAGAN - Información Legal', 'Equipo 4')">Información Legal</div>
+            <div class="sub-activity" onclick="openUploadModal('Convenio BARRAGAN - Información Financiera', 'Equipo 4')">Información Financiera</div>
+            <div class="sub-activity" onclick="openUploadModal('Convenio BARRAGAN - Información Técnica', 'Equipo 4')">Información Técnica</div>
+          </div>
+          
+          <!-- TULUA -->
+          <div class="sub-collapsible" onclick="toggleCollapse('convenio-tulua')">
+            TULUA
+          </div>
+          <div id="convenio-tulua" class="sub-collapsible-content">
+            <div class="sub-activity" onclick="openUploadModal('Convenio TULUA - Información General', 'Equipo 4')">Información General</div>
+            <div class="sub-activity" onclick="openUploadModal('Convenio TULUA - Información Legal', 'Equipo 4')">Información Legal</div>
+            <div class="sub-activity" onclick="openUploadModal('Convenio TULUA - Información Financiera', 'Equipo 4')">Información Financiera</div>
+            <div class="sub-activity" onclick="openUploadModal('Convenio TULUA - Información Técnica', 'Equipo 4')">Información Técnica</div>
+          </div>
+          
+          <!-- CHOCO -->
+          <div class="sub-collapsible" onclick="toggleCollapse('convenio-choco')">
+            CHOCO
+          </div>
+          <div id="convenio-choco" class="sub-collapsible-content">
+            <div class="sub-activity" onclick="openUploadModal('Convenio CHOCO - Información General', 'Equipo 4')">Información General</div>
+            <div class="sub-activity" onclick="openUploadModal('Convenio CHOCO - Información Legal', 'Equipo 4')">Información Legal</div>
+            <div class="sub-activity" onclick="openUploadModal('Convenio CHOCO - Información Financiera', 'Equipo 4')">Información Financiera</div>
+            <div class="sub-activity" onclick="openUploadModal('Convenio CHOCO - Información Técnica', 'Equipo 4')">Información Técnica</div>
+          </div>
+          
+          <!-- BAJO CALIMA -->
+          <div class="sub-collapsible" onclick="toggleCollapse('convenio-bajo-calima')">
+            BAJO CALIMA
+          </div>
+          <div id="convenio-bajo-calima" class="sub-collapsible-content">
+            <div class="sub-activity" onclick="openUploadModal('Convenio BAJO CALIMA - Información General', 'Equipo 4')">Información General</div>
+            <div class="sub-activity" onclick="openUploadModal('Convenio BAJO CALIMA - Información Legal', 'Equipo 4')">Información Legal</div>
+            <div class="sub-activity" onclick="openUploadModal('Convenio BAJO CALIMA - Información Financiera', 'Equipo 4')">Información Financiera</div>
+            <div class="sub-activity" onclick="openUploadModal('Convenio BAJO CALIMA - Información Técnica', 'Equipo 4')">Información Técnica</div>
+          </div>
         </div>
       </div>
     </div>
